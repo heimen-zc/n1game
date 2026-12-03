@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>N+1 谈判大师 · 1-3关完整可玩合集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    body {
+      margin: 0; padding: 0;
+      background-color: var(--background, #141210);
+      color: var(--foreground, #292524);
+      overflow: hidden;
+    }
+
+    .paper-ui {
+      background: linear-gradient(180deg, #fbf7f0 0%, #f3eadc 100%);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.85) inset, 0 4px 0 rgba(78, 60, 44, 0.14), 0 10px 24px rgba(20, 14, 10, 0.24);
+    }
+    .vermilion-btn {
+      background: linear-gradient(180deg, #d94b38 0%, #b83322 100%);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.28) inset, 0 4px 0 #7f1d1d, 0 10px 20px rgba(127, 29, 29, 0.35);
+    }
+    .shadowbox-frame {
+      box-shadow: inset 0 0 0 6px #f1e9dc, inset 0 0 0 10px #c6b298, inset 0 14px 32px rgba(20, 12, 6, 0.32), 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .bubble-tail::after {
+      content: ''; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%);
+      border-width: 10px 9px 0 9px; border-style: solid;
+      border-color: #f3eadc transparent transparent transparent;
+      filter: drop-shadow(0 3px 2px rgba(40,24,12,0.14));
+    }
+
+    .word-chip { display: inline; padding: 1px 2px; border-radius: 4px; cursor: crosshair; transition: background-color 0.15s; }
+    .word-chip:hover { background-color: rgba(217, 119, 6, 0.18); text-decoration: underline dashed #b45309 1.5px; text-underline-offset: 3px; }
+    .word-exposed {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
+      border: 1.5px dashed #dc2626; color: #991b1b; font-weight: 900;
+      padding: 1px 6px; margin: 1px 2px; border-radius: 6px; font-size: 12px;
+      transition: transform 0.15s, background-color 0.15s;
+    }
+    .word-exposed.drop-hover { transform: scale(1.09); background: #fecaca; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.28); }
+    .word-countered {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 1.5px solid #16a34a; color: #166534; font-weight: 900;
+      padding: 1px 6px; margin: 1px 2px; border-radius: 6px; font-size: 12px;
+    }
+
+    @keyframes gentleBreathe { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+    @keyframes steamRise { 0% { transform: translateY(0) scaleX(1); opacity: 0; } 30% { opacity: 0.65; } 100% { transform: translateY(-20px) scaleX(1.18); opacity: 0; } }
+    @keyframes leafSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.2deg); } }
+    @keyframes shakeHard { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px) rotate(-1.4deg); } 40% { transform: translateX(8px) rotate(1.4deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+    @keyframes popGold { 0% { transform: scale(1); } 45% { transform: scale(1.38); color: #d97706; } 100% { transform: scale(1); } }
+    @keyframes slamStamp { 0% { transform: scale(2.2) rotate(-10deg); opacity: 0; } 65% { transform: scale(0.94) rotate(2deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    @keyframes bookmarkWiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 50% { transform: translateX(0); } 75% { transform: translateX(-4px); } }
+    @keyframes floatUpFade { 0% { transform: translateY(0) scale(0.92); opacity: 1; } 100% { transform: translateY(-34px) scale(1.04); opacity: 0; } }
+    @keyframes sweatDrop { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+    @keyframes paperSnipBurst { 0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.4); opacity: 0; } }
+
+    .anim-breathe { animation: gentleBreathe 3.8s ease-in-out infinite; }
+    .anim-steam { animation: steamRise 2.8s ease-out infinite; }
+    .anim-leaf { transform-origin: bottom center; animation: leafSway 5s ease-in-out infinite; }
+    .anim-shake { animation: shakeHard 0.38s ease-in-out; }
+    .anim-pop-gold { animation: popGold 0.55s ease; }
+    .anim-slam { animation: slamStamp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-wiggle { animation: bookmarkWiggle 0.55s ease-in-out 2; }
+    .anim-float-feedback { animation: floatUpFade 1.15s ease-out forwards; }
+    .anim-sweat { animation: sweatDrop 1.3s ease-in infinite; }
+    .anim-confetti { animation: paperSnipBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Distracted/Stealth Pose Transitions for all Bosses */
+    .boss-head-group { transform-origin: 150px 158px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .distracted-mode .boss-head-group { transform: translateY(4px) rotate(-6deg); }
+    .boss-right-arm-idle { transition: opacity 0.25s ease; opacity: 1; }
+    .distracted-mode .boss-right-arm-idle { opacity: 0; }
+    .boss-distract-arm {
+      transform-origin: 214px 212px;
+      transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+      transform: rotate(30deg) translateY(24px);
+      opacity: 0;
+    }
+    .distracted-mode .boss-distract-arm { transform: rotate(0deg) translateY(0px); opacity: 1; }
+
+    .scene-prop { cursor: pointer; transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.22s; }
+    .scene-prop:hover { transform: translateY(-4px) scale(1.03); filter: drop-shadow(0 12px 18px rgba(0,0,0,0.38)); }
+
+    .contract-trap { cursor: crosshair; border-radius: 3px; transition: background-color 0.15s; }
+    .contract-trap:hover { background-color: rgba(220, 38, 38, 0.12); }
+    .contract-fixed { display: inline-block; background-color: #fef2f2; border: 1.5px solid #dc2626; color: #b91c1c; font-weight: 900; padding: 0 5px; border-radius: 4px; font-size: 11px; }
+  </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center p-2 sm:p-4 bg-[var(--background)]">
+
+  <!-- 9:16 Shadowbox Viewport -->
+  <div id="game-shell" class="relative w-full max-w-[430px] h-[780px] max-h-[95vh] rounded-2xl overflow-hidden shadowbox-frame bg-[#e8dfd2] text-[#292524]">
+
+    <!-- ==================== 1. SHARED LAYERED PAPER-CUT ENVIRONMENT SVG ==================== -->
+    <svg id="env-diorama" class="absolute inset-0 w-full h-full z-0" viewBox="0 0 430 780" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="shadow-sm" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2c1e14" flood-opacity="0.22"/></filter>
+        <filter id="shadow-md" x="-20%" y="-20%" width="145%" height="145%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#23170e" flood-opacity="0.28"/></filter>
+        <filter id="shadow-lg" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#1a110a" flood-opacity="0.34"/></filter>
+        <linearGradient id="wall-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3ece1"/><stop offset="55%" stop-color="#ebe2d4"/><stop offset="100%" stop-color="#d8cbb8"/></linearGradient>
+        <linearGradient id="glass-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d9e4e8"/><stop offset="100%" stop-color="#aebfc8"/></linearGradient>
+        <linearGradient id="sun-beam" x1="0" y1="0" x2="1" y2="0.8"><stop offset="0%" stop-color="#fff7e0" stop-opacity="0.34"/><stop offset="100%" stop-color="#fff7e0" stop-opacity="0"/></linearGradient>
+        <linearGradient id="lamp-glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffdf5" stop-opacity="0.45"/><stop offset="100%" stop-color="#fffdf5" stop-opacity="0"/></linearGradient>
+        <linearGradient id="wood-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9e7858"/><stop offset="100%" stop-color="#7c5a3e"/></linearGradient>
+        <linearGradient id="wood-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#694a32"/><stop offset="100%" stop-color="#4d3522"/></linearGradient>
+        <linearGradient id="chair-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#536878"/><stop offset="100%" stop-color="#3a4c59"/></linearGradient>
+      </defs>
+
+      <rect width="430" height="780" fill="url(#wall-grad)"/>
+      <g filter="url(#shadow-sm)">
+        <polygon points="0,0 430,0 400,92 30,92" fill="#dfd6c7"/>
+        <line x1="120" y1="0" x2="132" y2="92" stroke="#cfc4b2" stroke-width="1.2"/>
+        <line x1="215" y1="0" x2="215" y2="92" stroke="#cfc4b2" stroke-width="1.2"/>
+        <line x1="310" y1="0" x2="298" y2="92" stroke="#cfc4b2" stroke-width="1.2"/>
+        <line x1="18" y1="48" x2="412" y2="48" stroke="#cfc4b2" stroke-width="1.2"/>
+      </g>
+
+      <polygon points="118,86 312,86 385,460 45,460" fill="url(#lamp-glow)"/>
+      <g filter="url(#shadow-md)">
+        <line x1="150" y1="20" x2="150" y2="70" stroke="#78716c" stroke-width="2.5"/>
+        <line x1="280" y1="20" x2="280" y2="70" stroke="#78716c" stroke-width="2.5"/>
+        <rect x="112" y="66" width="206" height="20" rx="5" fill="#64748b"/>
+        <rect x="122" y="75" width="186" height="8" rx="3" fill="#fffef7"/>
+      </g>
+
+      <g filter="url(#shadow-md)">
+        <rect x="24" y="102" width="190" height="440" fill="url(#glass-grad)"/>
+        <rect x="38" y="295" width="62" height="120" rx="4" fill="#94a8b3" opacity="0.5"/>
+        <rect x="112" y="325" width="76" height="90" rx="4" fill="#899ea9" opacity="0.45"/>
+        <rect x="24" y="212" width="190" height="14" fill="#f1f5f9" opacity="0.52"/>
+        <rect x="24" y="252" width="190" height="18" fill="#f1f5f9" opacity="0.55"/>
+        <rect x="20" y="98" width="198" height="448" fill="none" stroke="#b99068" stroke-width="9"/>
+        <line x1="118" y1="98" x2="118" y2="546" stroke="#b99068" stroke-width="7"/>
+      </g>
+      <polygon points="24,135 214,175 330,340 24,260" fill="url(#sun-beam)"/>
+      <polygon points="24,280 214,325 360,470 24,395" fill="url(#sun-beam)"/>
+
+      <rect x="224" y="422" width="190" height="8" fill="#dfd4c3"/>
+      <g transform="translate(334, 412)" filter="url(#shadow-md)">
+        <g class="anim-leaf">
+          <path d="M18 32 Q-8 -28 24 -52 Q52 -32 34 32 Z" fill="#4f745e"/>
+          <path d="M36 30 Q68 -24 92 -12 Q96 20 46 36 Z" fill="#466854"/>
+          <path d="M24 34 Q-22 2 -12 -32 Q12 -46 32 -12 Q38 10 30 34 Z" fill="#6b967c"/>
+          <path d="M32 32 Q36 -38 72 -44 Q90 -16 58 22 Z" fill="#7aa68b"/>
+        </g>
+        <polygon points="8,30 62,30 54,84 16,84" fill="#c7694b"/>
+        <rect x="4" y="22" width="62" height="12" rx="3" fill="#d97b5d"/>
+      </g>
+
+      <g transform="translate(125, 360)" filter="url(#shadow-md)">
+        <rect x="18" y="16" width="144" height="162" rx="34" fill="url(#chair-grad)" stroke="#2c3a44" stroke-width="3"/>
+        <rect x="28" y="28" width="124" height="136" rx="26" fill="#475b69" opacity="0.65"/>
+      </g>
+    </svg>
+
+    <!-- ==================== 2. COMPACT TOP HUD STRIP ==================== -->
+    <header class="relative z-30 px-3 pt-3 flex items-center justify-between gap-1.5">
+      <button onclick="openLobby()" class="paper-ui px-2.5 h-9 rounded-xl border border-[#c8b69e] text-xs font-black text-[#44403c] hover:scale-105 transition shrink-0" title="切换关卡">
+        ☰ 选关
+      </button>
+
+      <div class="paper-ui flex-1 rounded-xl px-2.5 py-1.5 border border-[#c8b69e] flex items-center justify-between text-xs min-w-0">
+        <div class="flex items-center gap-1 min-w-0">
+          <span class="text-[#78716c]">💰</span>
+          <span id="hud-payout" class="text-xs sm:text-sm font-black text-[#b45309] truncate">¥0</span>
+        </div>
+        <div class="h-4 w-px bg-[#d6cbb8] mx-1"></div>
+        <div id="hud-masks" class="flex items-center gap-0.5 text-sm shrink-0"><span>🎭</span><span>🎭</span><span>🎭</span></div>
+        <div class="h-4 w-px bg-[#d6cbb8] mx-1"></div>
+        <div class="flex items-center gap-1 shrink-0">
+          <span class="text-xs">🩸</span>
+          <div class="w-10 h-2 bg-[#e5dccb] rounded-full overflow-hidden border border-[#c8b69e]">
+            <div id="hud-bp-bar" class="h-full bg-gradient-to-r from-[#f59e0b] to-[#dc2626] transition-all duration-300" style="width: 20%"></div>
+          </div>
+          <span id="hud-bp-text" class="text-[11px] font-black text-[#dc2626] tabular-nums w-5 text-right">20</span>
+        </div>
+      </div>
+
+      <button id="btn-sound" onclick="toggleSound()" class="paper-ui w-9 h-9 rounded-xl border border-[#c8b69e] flex items-center justify-center text-sm hover:scale-105 transition shrink-0">🔊</button>
+    </header>
+
+    <!-- ==================== 3. RIGHT-EDGE BOOKMARK TABS & SLIDE-OUT DRAWER ==================== -->
+    <div class="absolute right-0 top-[76px] z-40 flex flex-col items-end gap-2">
+      <button id="tab-evidence" onclick="toggleDrawer()" class="paper-ui rounded-l-xl border-y-2 border-l-2 border-[#b45309] pl-2.5 pr-2 py-2 flex flex-col items-center gap-0.5 hover:-translate-x-0.5 transition">
+        <span class="text-base leading-none">🗂️</span>
+        <span class="text-[11px] font-black text-[#92400e] leading-none">证据</span>
+        <span id="tab-count" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#fef08a] text-[#854d0e]">0/3</span>
+      </button>
+      <button onclick="showHintModal()" class="paper-ui rounded-l-xl border-y border-l border-[#a88b68] pl-2.5 pr-2 py-2 flex flex-col items-center gap-0.5 hover:-translate-x-0.5 transition">
+        <span class="text-sm leading-none">⚖️</span>
+        <span class="text-[11px] font-extrabold text-[#57534e] leading-none">锦囊</span>
+      </button>
+    </div>
+
+    <aside id="evidence-drawer" class="absolute right-0 top-[72px] z-40 w-[162px] paper-ui rounded-l-2xl border-y-2 border-l-2 border-[#a88b68] p-2.5 shadow-2xl translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between border-b border-[#d6cbb8] pb-1.5 mb-2">
+        <span class="text-xs font-black text-[#1c1917]">🗂️ 证据纸片</span>
+        <button onclick="toggleDrawer(false)" class="text-xs font-black text-[#78716c] hover:text-[#1c1917] px-1">✕</button>
+      </div>
+      <p class="text-[10px] text-[#78716c] leading-tight mb-2">拖到气泡红框上糊脸，或点选后点红框</p>
+      <div id="drawer-cards" class="flex flex-col gap-2"></div>
+    </aside>
+
+    <!-- ==================== 4. FLOATING TYPEWRITER BUBBLE ==================== -->
+    <div id="bubble-anchor" class="absolute inset-x-3.5 top-[66px] z-20 pr-12 pointer-events-auto">
+      <div id="speech-bubble" class="relative paper-ui bubble-tail rounded-2xl border-2 border-[#c8b69e] px-3.5 py-2.5">
+        <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center gap-1.5">
+            <span id="boss-name-tag" class="text-[11px] font-black text-[#1e293b]">Lisa · HRBP</span>
+            <span id="gaze-pill" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#e2e8f0] text-[#475569] transition-colors">👀 正盯着你</span>
+          </div>
+          <span id="round-pill" class="text-[10px] font-black text-[#92400e] bg-[#fef3c7] px-1.5 py-0.5 rounded-md">回合 1/3</span>
+        </div>
+        <div id="bubble-text" class="text-[13.5px] font-bold leading-relaxed text-[#1c1917] min-h-[50px]"></div>
+        <div id="bubble-subhint" class="mt-1.5 pt-1.5 border-t border-dashed border-[#d6cbb8] text-[11px] font-bold text-[#9a3412]">
+          ✂️ 找出话术里的破绽词，直接点击剪断！
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5. DYNAMIC STAGE (Wall Prop + Boss Container + Desk Props) ==================== -->
+    <main id="stage" class="absolute inset-0 z-10 pointer-events-none">
+
+      <!-- WALL PROP (Slot 1: Always Safe to Inspect) -->
+      <button id="prop-wall" onclick="interactProp('wall')"
+        class="pointer-events-auto scene-prop absolute right-[24px] top-[238px] z-20 w-[88px] h-[112px] rotate-[5deg] bg-transparent p-0 border-0">
+        <svg class="w-full h-full" viewBox="0 0 88 112" filter="url(#shadow-md)">
+          <rect x="2" y="2" width="84" height="108" rx="4" fill="#475569"/>
+          <rect x="8" y="8" width="72" height="96" fill="#f8f3ea"/>
+          <circle cx="52" cy="36" r="14" fill="#d96b4f"/>
+          <path d="M16 74 L44 38 L70 74 Z" fill="#4f6d7a"/>
+          <text id="prop-wall-label" x="44" y="94" text-anchor="middle" font-size="9" font-weight="900" fill="#475569">标语海报</text>
+          <polygon points="56,104 80,104 80,80" fill="#fef08a"/>
+          <polygon points="56,104 80,80 58,82" fill="#e7decb"/>
+        </svg>
+      </button>
+
+      <!-- DYNAMIC BOSS CONTAINER (Swaps SVG per Level!) -->
+      <div id="boss-wrapper" class="absolute inset-x-0 bottom-[148px] z-20 flex justify-center pointer-events-none anim-breathe">
+        <div id="boss-actor" class="relative w-[300px] h-[350px] transition-transform duration-300"></div>
+      </div>
+
+      <!-- FOREGROUND WALNUT TABLE & PROPS -->
+      <div class="absolute inset-x-0 bottom-0 h-[196px] z-20 pointer-events-none">
+        <svg class="w-full h-full" viewBox="0 0 430 196" preserveAspectRatio="none">
+          <polygon points="0,24 430,10 430,196 0,196" fill="url(#wood-top)" filter="url(#shadow-lg)"/>
+          <path d="M0 68 Q120 56 260 64 T430 52" fill="none" stroke="#6c4d35" stroke-width="1.4" opacity="0.32"/>
+          <path d="M0 112 Q150 100 290 108 T430 96" fill="none" stroke="#6c4d35" stroke-width="1.4" opacity="0.28"/>
+          <polygon points="0,24 430,10 430,22 0,36" fill="#b38c6a" opacity="0.65"/>
+          <rect x="0" y="176" width="430" height="20" fill="url(#wood-front)"/>
+        </svg>
+
+        <!-- LEFT DESK PROP (Slot 2: Phone/Tablet/Badge) -->
+        <button id="prop-left" onclick="interactProp('left')"
+          class="pointer-events-auto scene-prop absolute left-[24px] bottom-[34px] w-[84px] h-[126px] -rotate-[7deg] bg-transparent p-0 border-0">
+          <svg class="w-full h-full" viewBox="0 0 84 126" filter="url(#shadow-md)">
+            <rect x="4" y="4" width="76" height="118" rx="13" fill="#2b3847" stroke="#53687e" stroke-width="2"/>
+            <rect x="9" y="14" width="66" height="94" rx="6" fill="#0f172a"/>
+            <text id="prop-left-time" x="42" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#fbbf24" font-family="monospace">02:14</text>
+            <rect x="14" y="48" width="56" height="18" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+            <circle cx="21" cy="57" r="3" fill="#22c55e"/>
+            <rect x="28" y="54" width="34" height="3" rx="1.5" fill="#cbd5e1"/>
+            <rect x="14" y="72" width="56" height="22" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+            <text id="prop-left-label" x="42" y="87" text-anchor="middle" font-size="9" font-weight="800" fill="#fde68a">加班记录</text>
+          </svg>
+        </button>
+
+        <!-- Center Ambient Tea Cup -->
+        <div class="absolute left-1/2 -translate-x-1/2 bottom-[58px] pointer-events-none">
+          <svg width="72" height="78" viewBox="0 0 72 78" filter="url(#shadow-md)">
+            <ellipse cx="36" cy="64" rx="28" ry="9" fill="#b8926a" stroke="#96724e" stroke-width="1.2"/>
+            <polygon points="18,22 54,22 49,62 23,62" fill="#f7f1e6"/>
+            <polygon points="20,34 52,34 50,51 22,51" fill="#c9a57c"/>
+            <ellipse cx="36" cy="22" rx="18" ry="5" fill="#e5d9c6" stroke="#d1c2ab" stroke-width="1"/>
+            <ellipse cx="36" cy="22.5" rx="14" ry="3.2" fill="#9a6b3e" opacity="0.8"/>
+            <path class="anim-steam" d="M30 15 Q27 8 32 2" fill="none" stroke="#fffdf7" stroke-width="1.8" stroke-linecap="round"/>
+            <path class="anim-steam" style="animation-delay:1s" d="M42 14 Q45 7 40 1" fill="none" stroke="#fffdf7" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- RIGHT DESK PROP (Slot 3: Stealth Required!) -->
+        <button id="prop-stealth" onclick="interactProp('stealth')"
+          class="pointer-events-auto scene-prop absolute right-[18px] bottom-[26px] w-[124px] h-[132px] rotate-[4deg] bg-transparent p-0 border-0">
+          <svg class="w-full h-full overflow-visible" viewBox="0 0 124 132" filter="url(#shadow-md)">
+            <rect x="64" y="0" width="38" height="24" rx="2" fill="#fef08a" stroke="#eab308" stroke-width="1"/>
+            <text x="83" y="14" text-anchor="middle" font-size="9" font-weight="900" fill="#854d0e">机密…</text>
+            <rect x="14" y="16" width="98" height="106" rx="5" fill="#f5efe4" stroke="#d4c7b4" stroke-width="1"/>
+            <rect x="10" y="12" width="98" height="106" rx="6" fill="#3b4f61" stroke="#283745" stroke-width="1.5"/>
+            <rect x="24" y="28" width="72" height="24" rx="3" fill="#2d3e4d" stroke="#859bb0" stroke-width="1"/>
+            <text id="prop-stealth-label" x="60" y="44" text-anchor="middle" font-size="9.5" font-weight="900" fill="#e2e8f0">HR 内部本</text>
+            <g fill="none" stroke="#d4a359" stroke-width="2.4" stroke-linecap="round">
+              <path d="M4 26 Q10 22 16 26"/><path d="M4 46 Q10 42 16 46"/><path d="M4 66 Q10 62 16 66"/><path d="M4 86 Q10 82 16 86"/><path d="M4 106 Q10 102 16 106"/>
+            </g>
+            <rect id="nb-pill-bg" x="18" y="88" width="84" height="19" rx="9" fill="#1e293b" opacity="0.88"/>
+            <text id="nb-pill-text" x="60" y="101" text-anchor="middle" font-size="9" font-weight="800" fill="#fca5a5">👀 在看，别翻</text>
+          </svg>
+        </button>
+
+        <div id="desk-hint-bar" class="absolute inset-x-3 bottom-1.5 text-center text-[11px] font-bold text-[#f7f1e6]/90 drop-shadow pointer-events-none"></div>
+      </div>
+
+      <!-- Feedback & Slap VFX Layer -->
+      <div id="feedback-layer" class="absolute inset-0 z-30 pointer-events-none"></div>
+    </main>
+
+    <!-- FLOATING DRAG GHOST -->
+    <div id="drag-ghost" class="hidden fixed z-[100] pointer-events-none -translate-x-1/2 -translate-y-1/2 vermilion-btn text-white px-3 py-2 rounded-xl border-2 border-[#fef3c7] flex items-center gap-1.5 text-xs font-black">
+      <span id="ghost-icon" class="text-base">⚖️</span><span id="ghost-name">证据卡</span>
+    </div>
+
+    <!-- MODAL: CLUE COLLECTED -->
+    <div id="clue-modal" class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-5">
+      <div class="paper-ui w-full rounded-2xl border-2 border-[#a88b68] p-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-[#d6cbb8] pb-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="clue-modal-icon" class="text-2xl">📓</span>
+            <h3 id="clue-modal-title" class="text-sm font-black text-[#1c1917]">搜证成功！</h3>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#fef08a] text-[#854d0e]">已存入右侧书签</span>
+        </div>
+        <p id="clue-modal-desc" class="text-xs text-[#44403c] leading-relaxed mb-3"></p>
+        <div id="clue-modal-quote" class="bg-[#fffbeb] border-l-4 border-[#dc2626] p-2.5 rounded-r-lg text-xs font-bold text-[#991b1b] mb-4"></div>
+        <button onclick="closeClueModal()" class="w-full py-2.5 rounded-xl bg-[#1e293b] text-white text-xs font-black">收进右侧证据袋！</button>
+      </div>
+    </div>
+
+    <!-- MODAL: FINAL CONTRACT (3 TRAPS PER LEVEL) -->
+    <div id="contract-modal" class="hidden absolute inset-0 z-50 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="paper-ui w-full rounded-2xl border-2 border-[#8c7355] p-4 shadow-2xl flex flex-col gap-2.5">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-[#c8b69e] pb-2">
+          <div>
+            <div class="text-[10px] font-bold text-[#b45309]">✂️ 终局协议找茬 · 不标红，靠你自己读！</div>
+            <h2 id="contract-title" class="text-base font-black text-[#1c1917]">《解除劳动关系协议》</h2>
+          </div>
+          <span id="contract-progress" class="text-xs font-black px-2 py-1 rounded-lg bg-[#fef2f2] border border-[#fca5a5] text-[#b91c1c]">已揪出 0/3 坑</span>
+        </div>
+        <div id="contract-body" class="bg-[#fffdf9] border border-[#d6cbb8] rounded-xl p-3 text-xs leading-[1.85] text-[#292524] space-y-2 max-h-[360px] overflow-y-auto"></div>
+        <p id="contract-tip" class="text-[11px] text-[#78716c] text-center">逐句细读协议，发现坑人条款直接点击，用剪刀咔嚓改章！</p>
+        <button onclick="signContract()" class="w-full py-3 rounded-xl vermilion-btn text-white text-sm font-black tracking-wide">✒️ 检查完毕，落笔签字！</button>
+      </div>
+    </div>
+
+    <!-- MODAL: ENDING CERTIFICATE -->
+    <div id="ending-modal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-[3px] flex items-center justify-center p-4">
+      <div class="paper-ui w-full rounded-2xl border-4 border-[#b45309] p-5 shadow-2xl text-center">
+        <div class="text-[11px] font-bold tracking-widest text-[#78716c] mb-1">纸片科技有限公司 · 毕业战绩单</div>
+        <div id="end-emoji" class="text-5xl my-2">🏆</div>
+        <h2 id="end-title" class="text-xl font-black text-[#1c1917] mb-1">战神</h2>
+        <div class="inline-block px-3 py-1 rounded-full bg-[#fef3c7] border border-[#f59e0b] text-sm font-black text-[#b45309] mb-3">
+          最终到手：<span id="end-payout">N + 1</span>
+        </div>
+        <p id="end-comment" class="text-xs text-[#44403c] leading-relaxed bg-[#fffdf9] p-3 rounded-xl border border-[#d6cbb8] mb-4"></p>
+        <div class="flex flex-col gap-2">
+          <button id="btn-next-level" onclick="goNextLevel()" class="hidden w-full py-2.5 rounded-xl vermilion-btn text-white text-xs font-black tracking-wide">
+            🔥 进入下一关，手撕下一个 Boss ➔
+          </button>
+          <button id="btn-ad-revive" onclick="reviveFromBadEnd()" class="hidden w-full py-2.5 rounded-xl bg-[#f59e0b] text-[#1c1917] text-xs font-black shadow">
+            🎬 [模拟激励广告] 撕掉刚才那页，时光倒流重来！
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="restartLevel()" class="py-2.5 rounded-xl bg-[#1e293b] text-white text-xs font-black">🔄 重玩本关</button>
+            <button onclick="openLobby()" class="py-2.5 rounded-xl bg-[#e7e0d3] text-[#292524] border border-[#c8b69e] text-xs font-black">☰ 返回选关</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: LAWYER HINT -->
+    <div id="hint-modal" class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-5">
+      <div class="paper-ui w-full rounded-2xl border-2 border-[#b45309] p-4 shadow-2xl">
+        <div class="flex items-center gap-2 border-b border-[#d6cbb8] pb-2 mb-3">
+          <span class="text-xl">⚖️</span>
+          <h3 class="text-sm font-black text-[#1c1917]">场外剪纸律师锦囊</h3>
+        </div>
+        <p id="hint-text" class="text-xs text-[#44403c] leading-relaxed mb-4"></p>
+        <button onclick="document.getElementById('hint-modal').classList.add('hidden')" class="w-full py-2 rounded-xl bg-[#1e293b] text-white text-xs font-bold">懂了，继续博弈</button>
+      </div>
+    </div>
+
+    <!-- ==================== LEVEL SELECT LOBBY OVERLAY ==================== -->
+    <div id="lobby-overlay" class="absolute inset-0 z-50 bg-[#181412]/88 backdrop-blur-[3px] flex items-center justify-center p-4">
+      <div class="paper-ui w-full max-h-[92%] overflow-y-auto rounded-2xl border-2 border-[#c8b69e] p-4 shadow-2xl flex flex-col gap-3">
+        <div class="text-center border-b border-dashed border-[#c8b69e] pb-2.5">
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-[#fef2f2] border border-[#fca5a5] text-[10px] font-black text-[#b91c1c] mb-1">
+            立体剪纸职场博弈 · 1-3关完整可玩版
+          </div>
+          <h1 class="text-xl font-black text-[#1c1917]">N+1 谈判大师</h1>
+          <p class="text-[11px] font-bold text-[#78716c]">点击任意已开放关卡直接开撕！</p>
+        </div>
+
+        <div id="lobby-list" class="flex flex-col gap-2"></div>
+
+        <!-- Upcoming Teasers -->
+        <div class="grid grid-cols-2 gap-2 pt-1 opacity-75">
+          <div class="rounded-xl p-2 border border-dashed border-[#a88b68] bg-[#ebe4d6]/60 text-[10px] text-[#57534e]">
+            <div class="font-black">🔒 第 4 关（敬请期待）</div>
+            <div>法务+HR 双打车轮战</div>
+          </div>
+          <div class="rounded-xl p-2 border border-dashed border-[#a88b68] bg-[#ebe4d6]/60 text-[10px] text-[#57534e]">
+            <div class="font-black">🔒 第 5 关（敬请期待）</div>
+            <div>大老板终极期权大饼</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ================= WEB AUDIO SFX =================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+    function playTypeTick() {
+      if (!soundEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(520 + Math.random() * 140, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.03, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.024);
+      osc.connect(gain).connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.026);
+    }
+    function playSnipSound() {
+      if (!soundEnabled) return; initAudio(); if (!audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(2400, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.22, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.09);
+      osc.connect(gain).connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.095);
+    }
+    function playSlamSound() {
+      if (!soundEnabled) return; initAudio(); if (!audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(175, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(38, audioCtx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.55, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+      osc.connect(gain).connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.21);
+    }
+    function playBuzzError() {
+      if (!soundEnabled) return; initAudio(); if (!audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'square'; osc.frequency.setValueAtTime(150, audioCtx.currentTime); osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.16);
+      osc.connect(gain).connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.17);
+    }
+    function playCoinSound() {
+      if (!soundEnabled) return; initAudio(); if (!audioCtx) return;
+      [587.33, 880, 1174.66].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.06);
+        gain.gain.setValueAtTime(0.16, audioCtx.currentTime + idx * 0.06); gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + idx * 0.06 + 0.24);
+        osc.connect(gain).connect(audioCtx.destination); osc.start(audioCtx.currentTime + idx * 0.06); osc.stop(audioCtx.currentTime + idx * 0.06 + 0.25);
+      });
+    }
+
+    // ================= 3 BESPOKE LAYERED PAPER-CUT BOSS SVGs =================
+    function buildBossSVG(bossType) {
+      if (bossType === 'lisa') {
+        // LEVEL 1: Sharp Executive HRBP Lisa (Sleek 3:7 side part + low bun + coffee mug)
+        return `
+        <svg class="w-full h-full overflow-visible" viewBox="0 0 300 350">
+          <defs>
+            <linearGradient id="b-suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e697d"/><stop offset="100%" stop-color="#354b5c"/></linearGradient>
+            <linearGradient id="b-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fce3cf"/><stop offset="100%" stop-color="#f2cbb0"/></linearGradient>
+          </defs>
+          <line id="str-l" x1="94" y1="-80" x2="104" y2="178" stroke="#e2d7c5" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/>
+          <line id="str-r" x1="206" y1="-80" x2="196" y2="178" stroke="#e2d7c5" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/>
+          <g filter="url(#shadow-lg)">
+            <path d="M84 204 Q56 244 62 325 L104 325 L106 232 Z" fill="#3a5163"/>
+            <path class="boss-right-arm-idle" d="M216 204 Q244 244 238 325 L196 325 L194 232 Z" fill="#3a5163"/>
+            <path d="M82 200 Q150 180 218 200 L226 335 L74 335 Z" fill="url(#b-suit)"/>
+            <polygon points="122,188 178,188 150,278" fill="#fdfbf7"/>
+            <path d="M118 192 L150 278 L112 248 L104 214 Z" fill="#5d7c94"/>
+            <path d="M182 192 L150 278 L188 248 L196 214 Z" fill="#5d7c94"/>
+            <path d="M132 188 L148 268 L152 268 L168 188" fill="none" stroke="#d9b98b" stroke-width="5"/>
+            <rect x="137" y="268" width="26" height="36" rx="4" fill="#f7f1e3" stroke="#cbb595" stroke-width="1.2"/>
+          </g>
+          <g class="boss-head-group" filter="url(#shadow-md)">
+            <ellipse cx="186" cy="148" rx="18" ry="15" fill="#1b181a"/>
+            <path d="M103 114 C101 66, 120 48, 150 48 C180 48, 199 66, 197 114 C196 134, 188 152, 178 160 L122 160 Z" fill="#1e1b1d"/>
+            <rect x="137" y="156" width="26" height="38" rx="10" fill="#e8be9e"/>
+            <ellipse cx="106" cy="123" rx="6.5" ry="10.5" fill="#f2cbb0"/><ellipse cx="194" cy="123" rx="6.5" ry="10.5" fill="#f2cbb0"/>
+            <circle cx="106" cy="134" r="3.4" fill="#fffdf7"/><circle cx="194" cy="134" r="3.4" fill="#fffdf7"/>
+            <path d="M108 106 Q108 66 150 66 Q192 66 192 106 Q192 158 150 166 Q108 158 108 106 Z" fill="url(#b-skin)"/>
+            <ellipse cx="122" cy="130" rx="9" ry="5" fill="#f08b7d" opacity="0.28"/><ellipse cx="178" cy="130" rx="9" ry="5" fill="#f08b7d" opacity="0.28"/>
+            <path d="M150 116 L147 126 L152 127" fill="none" stroke="#d4a07e" stroke-width="1.6" stroke-linecap="round"/>
+            ${buildExpressionsSVG('#d9534f')}
+            <path d="M134 52 C112 56, 102 78, 104 114 C109 98, 114 82, 134 72 Z" fill="#231f22"/>
+            <path d="M134 52 C164 47, 198 62, 196 114 C191 96, 184 82, 166 76 C152 72, 140 72, 134 72 Z" fill="#231f22"/>
+          </g>
+          <g class="boss-distract-arm" filter="url(#shadow-md)">
+            <path d="M206 198 C228 206, 246 238, 242 266 C236 278, 218 278, 210 264 L196 220 Z" fill="#3a5163"/>
+            <path d="M238 264 C228 278, 208 272, 196 246 L176 188 L198 178 L234 244 Z" fill="#4e697d"/>
+            <polygon points="175,189 197,178 193,169 172,180" fill="#ffffff"/>
+            <g transform="translate(132, 140)">
+              <rect width="38" height="40" rx="6" fill="#faf6ef" stroke="#d4c7b4" stroke-width="1.5"/>
+              <rect y="12" width="38" height="14" fill="#d97757" opacity="0.88"/>
+              <path d="M38 8 Q50 8 50 20 Q50 32 38 32" fill="none" stroke="#faf6ef" stroke-width="4.5" stroke-linecap="round"/>
+              <path class="anim-steam" d="M12 -6 Q8 -16 14 -26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <path d="M174 179 C170 168, 174 156, 184 155 C192 155, 196 164, 194 176 Z" fill="#f5d2b8"/>
+          </g>
+          ${buildWhiteFlagSVG()}
+        </svg>`;
+      }
+
+      if (bossType === 'zhou') {
+        // LEVEL 2: Scheming Direct Manager Lao Zhou (Knit vest + plaid shirt + glasses + checking WeChat!)
+        return `
+        <svg class="w-full h-full overflow-visible" viewBox="0 0 300 350">
+          <defs>
+            <linearGradient id="z-vest" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5c5346"/><stop offset="100%" stop-color="#3e372e"/></linearGradient>
+            <linearGradient id="z-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f7d5b8"/><stop offset="100%" stop-color="#e8bc99"/></linearGradient>
+          </defs>
+          <line id="str-l" x1="94" y1="-80" x2="104" y2="178" stroke="#e2d7c5" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/>
+          <line id="str-r" x1="206" y1="-80" x2="196" y2="178" stroke="#e2d7c5" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/>
+          <g filter="url(#shadow-lg)">
+            <!-- Plaid Shirt Sleeves -->
+            <path d="M80 202 Q52 246 58 328 L104 328 L106 230 Z" fill="#c7d6e2"/>
+            <path class="boss-right-arm-idle" d="M220 202 Q248 246 242 328 L196 328 L194 230 Z" fill="#c7d6e2"/>
+            <!-- Knit Vest Torso -->
+            <path d="M80 198 Q150 178 220 198 L228 336 L72 336 Z" fill="url(#z-vest)"/>
+            <!-- Shirt Collar & V-neck -->
+            <polygon points="120,186 180,186 150,244" fill="#e2ecf4"/>
+            <polygon points="124,182 148,200 132,212 114,192" fill="#f1f5f9"/>
+            <polygon points="176,182 152,200 168,212 186,192" fill="#f1f5f9"/>
+            <!-- Subtle Tie -->
+            <polygon points="145,200 155,200 158,242 150,254 142,242" fill="#8b3a2b"/>
+          </g>
+          <g class="boss-head-group" filter="url(#shadow-md)">
+            <rect x="134" y="156" width="32" height="36" rx="10" fill="#dfa982"/>
+            <ellipse cx="104" cy="122" rx="7" ry="11" fill="#e8bc99"/><ellipse cx="196" cy="122" rx="7" ry="11" fill="#e8bc99"/>
+            <!-- Slightly squarer middle-aged manager face -->
+            <path d="M106 102 Q106 60 150 60 Q194 60 194 102 Q194 156 150 166 Q106 156 106 102 Z" fill="url(#z-skin)"/>
+            <path d="M150 114 L147 127 L153 128" fill="none" stroke="#c8926d" stroke-width="1.8" stroke-linecap="round"/>
+            ${buildExpressionsSVG('#9a5244')}
+            <!-- Sleek Black Rectangular Glasses -->
+            <g fill="none" stroke="#1e293b" stroke-width="2.6">
+              <rect x="115" y="103" width="28" height="20" rx="4" fill="#ffffff" fill-opacity="0.18"/>
+              <rect x="157" y="103" width="28" height="20" rx="4" fill="#ffffff" fill-opacity="0.18"/>
+              <line x1="143" y1="112" x2="157" y2="112"/>
+            </g>
+            <!-- Neat Short Side-Parted Tech Manager Hair -->
+            <path d="M103 102 C100 58, 122 44, 150 44 C178 44, 200 58, 197 102 C192 84, 182 76, 168 74 C150 72, 128 74, 114 84 Z" fill="#272426"/>
+            <path d="M124 54 Q152 50 176 62" fill="none" stroke="#524d50" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          </g>
+          <!-- Distracted Arm: Holding Smartphone replying to Big Boss on WeChat! -->
+          <g class="boss-distract-arm" filter="url(#shadow-md)">
+            <path d="M208 198 C230 206, 248 238, 244 268 C238 280, 220 280, 212 266 L198 220 Z" fill="#b4c6d4"/>
+            <path d="M240 266 C230 280, 210 274, 198 248 L182 192 L204 182 L236 246 Z" fill="#c7d6e2"/>
+            <!-- Smartphone glowing green WeChat -->
+            <g transform="translate(148, 146) rotate(-8)">
+              <rect width="34" height="54" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="3" y="6" width="28" height="40" rx="2" fill="#22c55e" opacity="0.85"/>
+              <text x="17" y="29" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">老板微信</text>
+            </g>
+            <path d="M178 188 C174 176, 178 164, 188 163 C196 163, 200 172, 198 184 Z" fill="#e8bc99"/>
+          </g>
+          ${buildWhiteFlagSVG()}
+        </svg>`;
+      }
+
+      // LEVEL 3: Stingy Director Wang (Pinstripe dark suit + crimson tie + slicked back hair + answering phone!)
+      return `
+      <svg class="w-full h-full overflow-visible" viewBox="0 0 300 350">
+        <defs>
+          <linearGradient id="w-suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c333d"/><stop offset="100%" stop-color="#191d24"/></linearGradient>
+          <linearGradient id="w-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5d0b5"/><stop offset="100%" stop-color="#e3b391"/></linearGradient>
+        </defs>
+        <line id="str-l" x1="94" y1="-80" x2="104" y2="178" stroke="#e2d7c5" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/>
+        <line id="str-r" x1="206" y1="-80" x2="196" y2="178" stroke="#e2d7c5" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.7"/>
+        <g filter="url(#shadow-lg)">
+          <path d="M74 200 Q46 244 54 330 L102 330 L104 228 Z" fill="#1e232b"/>
+          <path class="boss-right-arm-idle" d="M226 200 Q254 244 246 330 L198 330 L196 228 Z" fill="#1e232b"/>
+          <!-- Broad Director Suit -->
+          <path d="M74 196 Q150 174 226 196 L236 338 L64 338 Z" fill="url(#w-suit)"/>
+          <polygon points="120,184 180,184 150,276" fill="#ffffff"/>
+          <!-- Bold Crimson Silk Tie + Gold Tie Clip -->
+          <polygon points="143,196 157,196 162,262 150,278 138,262" fill="#b91c1c"/>
+          <rect x="142" y="232" width="16" height="3.5" rx="1" fill="#facc15"/>
+          <!-- Sharp Peak Lapels -->
+          <path d="M116 188 L150 278 L106 246 L98 208 Z" fill="#374151"/>
+          <path d="M184 188 L150 278 L194 246 L202 208 Z" fill="#374151"/>
+          <!-- Gold Pocket Square -->
+          <polygon points="184,234 202,226 206,238 186,242" fill="#f59e0b"/>
+        </g>
+        <g class="boss-head-group" filter="url(#shadow-md)">
+          <rect x="132" y="156" width="36" height="36" rx="10" fill="#d8a37e"/>
+          <ellipse cx="102" cy="120" rx="7.5" ry="11.5" fill="#e3b391"/><ellipse cx="198" cy="120" rx="7.5" ry="11.5" fill="#e3b391"/>
+          <!-- Strong Jaw Director Face -->
+          <path d="M104 96 Q104 58 150 58 Q196 58 196 96 L194 142 Q192 162 150 166 Q108 162 106 142 Z" fill="url(#w-skin)"/>
+          <path d="M150 112 L146 126 L154 127" fill="none" stroke="#bf8a66" stroke-width="2" stroke-linecap="round"/>
+          ${buildExpressionsSVG('#8c3d35')}
+          <!-- Slicked-Back Executive Hair with Silver Temples -->
+          <path d="M101 100 C98 54, 120 40, 150 40 C180 40, 202 54, 199 100 C193 78, 178 68, 150 68 C122 68, 107 78, 101 100 Z" fill="#1f2024"/>
+          <path d="M102 88 L108 78 L110 94 Z" fill="#94a3b8" opacity="0.7"/>
+          <path d="M198 88 L192 78 L190 94 Z" fill="#94a3b8" opacity="0.7"/>
+        </g>
+        <!-- Distracted Arm: Answering Investor Phone Call next to ear! -->
+        <g class="boss-distract-arm" filter="url(#shadow-md)">
+          <path d="M214 196 C236 204, 254 236, 250 264 C244 276, 226 276, 218 262 L204 218 Z" fill="#1e232b"/>
+          <path d="M246 262 C238 276, 220 268, 212 240 L198 152 L220 148 L244 242 Z" fill="#2c333d"/>
+          <polygon points="198,154 220,148 218,140 196,146" fill="#ffffff"/>
+          <!-- Phone held to right ear -->
+          <rect x="190" y="106" width="18" height="44" rx="4" fill="#0f172a" stroke="#facc15" stroke-width="1.4" transform="rotate(14 199 128)"/>
+          <path d="M196 146 C194 134, 200 126, 210 128 C218 130, 220 140, 216 150 Z" fill="#e3b391"/>
+        </g>
+        ${buildWhiteFlagSVG()}
+      </svg>`;
+    }
+
+    function buildExpressionsSVG(lipColor) {
+      return `
+        <g id="expr-calm">
+          <path d="M119 102 Q129 97 139 101" fill="none" stroke="#2c2427" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M161 101 Q171 97 181 102" fill="none" stroke="#2c2427" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M120 113 Q130 107 139 113" fill="none" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="130" cy="113" r="3.4" fill="#1e1b1e"/><circle cx="131.5" cy="111.8" r="1.1" fill="#fff"/>
+          <path d="M161 113 Q170 107 180 113" fill="none" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="170" cy="113" r="3.4" fill="#1e1b1e"/><circle cx="171.5" cy="111.8" r="1.1" fill="#fff"/>
+          <path d="M137 142 Q150 150 163 142 Q150 145 137 142 Z" fill="${lipColor}" stroke="${lipColor}" stroke-width="1.2"/>
+        </g>
+        <g id="expr-stiff" class="hidden">
+          <path d="M119 100 Q129 103 139 98" fill="none" stroke="#2c2427" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M161 98 Q171 103 181 100" fill="none" stroke="#2c2427" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="130" cy="113" rx="4.2" ry="4.5" fill="#1e1b1e"/><circle cx="131.5" cy="111.5" r="1.3" fill="#fff"/>
+          <ellipse cx="170" cy="113" rx="4.2" ry="4.5" fill="#1e1b1e"/><circle cx="171.5" cy="111.5" r="1.3" fill="#fff"/>
+          <path d="M136 143 Q150 145 164 143" fill="none" stroke="${lipColor}" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M174 122 L168 131 L175 137 L169 145" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="anim-sweat" d="M184 96 Q189 105 184 110 Q179 105 184 96 Z" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+        </g>
+        <g id="expr-panic" class="hidden">
+          <path d="M119 95 Q130 91 139 98" fill="none" stroke="#2c2427" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M161 98 Q170 91 181 95" fill="none" stroke="#2c2427" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="130" cy="113" r="6" fill="#fff" stroke="#1e1b1e" stroke-width="2"/><circle cx="130" cy="113" r="2.2" fill="#1e1b1e"/>
+          <circle cx="170" cy="113" r="6" fill="#fff" stroke="#1e1b1e" stroke-width="2"/><circle cx="170" cy="113" r="2.2" fill="#1e1b1e"/>
+          <path d="M137 146 Q143 140 150 145 Q157 150 163 143" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M174 120 L166 131 L176 138 L167 148" fill="none" stroke="#7f1d1d" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M122 126 L128 134 L121 142" fill="none" stroke="#7f1d1d" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="anim-sweat" d="M185 94 Q190 103 185 108 Q180 103 185 94 Z" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+          <path class="anim-sweat" style="animation-delay:0.5s" d="M114 98 Q118 106 114 110 Q110 106 114 98 Z" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+        </g>
+        <g id="expr-defeat" class="hidden">
+          <path d="M124 108 L136 118 M136 108 L124 118" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M164 108 L176 118 M176 108 L164 118" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="150" cy="145" rx="8" ry="6.5" fill="#991b1b" stroke="#450a0a" stroke-width="1.5"/>
+          <line x1="138" y1="82" x2="138" y2="94" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="146" y1="79" x2="146" y2="93" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="154" y1="82" x2="154" y2="94" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <g id="expr-sip" class="hidden">
+          <path d="M120 113 Q130 119 139 113" fill="none" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M161 113 Q170 119 180 113" fill="none" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+        </g>`;
+    }
+
+    function buildWhiteFlagSVG() {
+      return `
+        <g id="boss-surrender" class="hidden" transform="translate(212, 118) rotate(12)" filter="url(#shadow-sm)">
+          <line x1="0" y1="0" x2="0" y2="70" stroke="#a88b68" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M2 4 Q24 -2 46 6 Q36 22 46 36 Q24 30 2 36 Z" fill="#ffffff" stroke="#d6cbb8" stroke-width="1.2"/>
+          <text x="11" y="25" font-size="11" font-weight="900" fill="#dc2626">投降</text>
+        </g>`;
+    }
+
+    // ================= JSON DATA-DRIVEN LEVELS (EPISODES 1–3) =================
+    const LEVELS = [
+      {
+        index: 0,
+        badge: '第 1 关 · 新手入门',
+        title: '笑面虎 HRBP · Lisa',
+        subtitle: '感情牌 + 背调威胁 · 目标：N + 1',
+        bossType: 'lisa',
+        bossTag: 'Lisa · HRBP',
+        targetPayout: 'N + 1',
+        distractLabel: '☕ 低头喝咖啡中',
+        watchLabel: '👀 正盯着你',
+        stealthWarn: '⚠️ 偷翻笔记本被抓包了！等她喝咖啡再翻！(血压+20)',
+        propLabels: { wall: '歪掉标语', leftTime: '02:14', left: '加班记录', stealth: 'HR 内部本' },
+        clues: {
+          wall: {
+            id: 'wall', icon: '⚖️', name: '劳动法锦囊',
+            title: '撕开墙上歪画翘起的一角',
+            desc: '前辈离职前偷偷藏在装饰画背面的防坑速查纸条！',
+            quote: '“1. 公司无过错辞退须赔 N+1；个人自愿离职 = 0 赔偿！2. 未提前 30 天书面通知，法定必赔 +1 代通知金！”'
+          },
+          left: {
+            id: 'left', icon: '📱', name: '加班实录',
+            title: '划开桌上的暗屏工作手机',
+            desc: '凌晨 02:14 通宵修 Bug 的群聊记录和主管夸奖截图都在！',
+            quote: '“02:14 提交上线，主管回复：辛苦了，你是组里绩效最稳的核心骨干！”'
+          },
+          stealth: {
+            id: 'stealth', icon: '📓', name: '预算底牌',
+            title: '趁她喝咖啡，火速翻拍 HR 内部本！',
+            desc: '本子第一页贴着亮黄色便签，写着她的真实底牌：',
+            quote: '“Q4 优化指标：本组 2 人，审批预算上限 N+1，尽量话术压到 0 或 0.5N。”'
+          }
+        },
+        rounds: [
+          {
+            pill: '回合 1/3', payoutAfter: '0.5N',
+            hint: '先点“个人原因离职”一刀剪断！再点右上墙角歪画拿到《劳动法锦囊》，拖到红框糊脸！',
+            tokens: [
+              { text: '“咱们' }, { text: '好聚好散', decoy: true }, { text: '，你签个' },
+              { text: '个人原因离职', flawId: 'f1', needCard: 'wall', subtext: '破绽：签了就 0 赔偿！', counterLabel: '✅ 依法索赔！' },
+              { text: '，下家' }, { text: '背调', decoy: true }, { text: '我帮你写漂亮点呀～”' }
+            ]
+          },
+          {
+            pill: '回合 2/3 · 双连击', payoutAfter: 'N',
+            hint: '藏了 2 个坑：“账上没钱”和“绩效下滑”！趁 Lisa 喝咖啡偷翻右下【HR内部本】，再点左下手机拿《加班实录》，双连击糊脸！',
+            tokens: [
+              { text: '“今年公司' },
+              { text: '账上没钱', flawId: 'f1', needCard: 'stealth', subtext: '破绽：明明有 N+1 预算！', counterLabel: '✅ 预算穿帮！' },
+              { text: '了，而且你最近' },
+              { text: '绩效下滑', flawId: 'f2', needCard: 'left', subtext: '破绽：恶意甩锅绩效！', counterLabel: '✅ 加班打脸！' },
+              { text: '，我' }, { text: '特批', decoy: true }, { text: '给你 0.5N。”' }
+            ]
+          },
+          {
+            pill: '回合 3/3 · 决胜局', payoutAfter: 'N + 1',
+            hint: '剪断“今天下午5点前”露出【未提前30天通知必赔+1】，再甩出《劳动法锦囊》！',
+            tokens: [
+              { text: '“最多给 N！' },
+              { text: '今天下午5点前', flawId: 'f1', needCard: 'wall', subtext: '破绽：不提前30天必赔 +1！', counterLabel: '✅ 法定 N+1！' },
+              { text: '不签，明天走' }, { text: '流程通知', decoy: true }, { text: '，下月' }, { text: '工资', decoy: true }, { text: '可说不准了！”' }
+            ]
+          }
+        ],
+        contract: {
+          title: '《解除劳动关系协议》',
+          clauses: [
+            { pre: '一、经双方协商，', trap: '因乙方个人原因主动提出离职', post: '，劳动关系于本日解除。', fixed: '【公司协商一致解除】', failTitle: '主动离职冤大头', failPayout: '¥0', failMsg: '漏剪了“个人原因主动离职”！签完字公司直接拒付赔偿！' },
+            { pre: '二、甲方同意支付 N+1 补偿金，上述款项由甲方', trap: '分十二期按月发放', post: '至原工资卡。', fixed: '【离职当日一次性结清】', failTitle: '分期吃土打工人', failPayout: 'N+1(分12期)', failMsg: '漏剪了“分十二期发放”！发了两期公司注销跑路了！' },
+            { pre: '三、乙方承诺', trap: '离职后两年内不得从事相关行业（无经济补偿）', post: '，否则退还全部补偿。', fixed: '【删除霸王竞业条款】', failTitle: '无薪竞业大冤种', failPayout: '锁死两年', failMsg: '漏剪了无补偿竞业条款，两年不能入职同行！' }
+          ]
+        },
+        winEnding: { emoji: '🏆', title: '尊贵的 N+1 战神', payout: 'N + 1（全额秒到）', comment: '冷静如冰，手撕画饼！Lisa 见了你连夜重读《劳动合同法》！' }
+      },
+
+      {
+        index: 1,
+        badge: '第 2 关 · 进阶博弈',
+        title: '画饼直属领导 · 老周',
+        subtitle: '突击打 C + 恶意 PIP · 目标：N+1 + 年假折现',
+        bossType: 'zhou',
+        bossTag: '老周 · 直属主管',
+        targetPayout: 'N+1 + 年假',
+        distractLabel: '📱 低头回老板微信',
+        watchLabel: '👀 推眼镜盯着你',
+        stealthWarn: '⚠️ 老周正盯着你！等他低头回大老板微信时再偷翻！(血压+20)',
+        propLabels: { wall: '项目墙贴', leftTime: '微信群', left: '夸奖记录', stealth: '绩效原件' },
+        clues: {
+          wall: {
+            id: 'wall', icon: '🏅', name: '项目功劳簿',
+            title: '撕开墙上庆功海报背面',
+            desc: '上个月核心项目上线时，老周亲笔签字认证你是头号功臣！',
+            quote: '“Q3 营收核心项目圆满上线，第一功臣非你莫属，团队无人可替！”'
+          },
+          left: {
+            id: 'left', icon: '💬', name: '夸奖聊天记录',
+            title: '划开桌上的工作聊天记录',
+            desc: '翻出两周前老周在项目群里给你画的大饼原话！',
+            quote: '“老周：辛苦了！这季度表现太稳了，年底绩效我一定给你打 A！”'
+          },
+          stealth: {
+            id: 'stealth', icon: '📝', name: '篡改评分原件',
+            title: '趁他回微信，火速偷拍《原始绩效表》！',
+            desc: '你的原始绩效评分明明是 B+，被他用红笔强行涂改成了 C！',
+            quote: '“原始评级：B+ ➔ 红笔强改：C（备注：借口拉进 PIP 凑裁员名额）”'
+          }
+        },
+        rounds: [
+          {
+            pill: '回合 1/3', payoutAfter: '0.5N',
+            hint: '先剪断“能力不达标”！再撕开右上墙上【项目墙贴】拿《项目功劳簿》糊他脸上！',
+            tokens: [
+              { text: '“我也很' }, { text: '为你着想', decoy: true }, { text: '，但今年你确实' },
+              { text: '能力不达标', flawId: 'f1', needCard: 'wall', subtext: '破绽：明明是项目头号功臣！', counterLabel: '✅ 功劳打脸！' },
+              { text: '，在组里有点' }, { text: '吃力', decoy: true }, { text: '了。”' }
+            ]
+          },
+          {
+            pill: '回合 2/3 · 双连击', payoutAfter: 'N + 1',
+            hint: '这句藏了 2 个坑：“表现一般”和“打了 C”！趁老周低头回微信偷翻右下【绩效原件】，再点左下手机拿《夸奖记录》，双连击糊脸！',
+            tokens: [
+              { text: '“平时复盘我都说你' },
+              { text: '表现一般', flawId: 'f1', needCard: 'left', subtext: '破绽：两周前还夸我必给 A！', counterLabel: '✅ 截图打脸！' },
+              { text: '，所以系统里给你' },
+              { text: '打了 C', flawId: 'f2', needCard: 'stealth', subtext: '破绽：B+ 被恶意涂改成 C！', counterLabel: '✅ 原件铁证！' },
+              { text: '，签个' }, { text: '改进计划', decoy: true }, { text: '吧。”' }
+            ]
+          },
+          {
+            pill: '回合 3/3 · 决胜局', payoutAfter: 'N+1 + 年假',
+            hint: '剪断“不胜任直接开除”，再用《篡改评分原件》彻底击碎他的 PIP 骗局！',
+            tokens: [
+              { text: '“不签 PIP 协议？那我只能按' },
+              { text: '不胜任直接开除', flawId: 'f1', needCard: 'stealth', subtext: '破绽：恶意篡改考核无权开除！', counterLabel: '✅ 彻底破防！' },
+              { text: '走流程了，别怪哥' }, { text: '不讲情面', decoy: true }, { text: '！”' }
+            ]
+          }
+        ],
+        contract: {
+          title: '《PIP 撤销及离职结算单》',
+          clauses: [
+            { pre: '一、乙方', trap: '认可本年度绩效考核为不合格（C）', post: '，双方协商解除合同。', fixed: '【撤销恶意 C 评级】', failTitle: '背锅侠打工人', failPayout: '背调留黑点', failMsg: '漏剪了“认可绩效不合格”！被记进离职评价影响下家背调！' },
+            { pre: '二、甲方支付 N+1，但乙方', trap: '未休法定年假自动作废不予折现', post: '。', fixed: '【法定 300% 年假折现】', failTitle: '白送年假大善人', failPayout: '亏掉10天年假', failMsg: '漏剪了年假作废条款！白白损失 300% 法定年假折现！' },
+            { pre: '三、离职后，乙方', trap: '自愿放弃已达标 Q3 项目奖金', post: '，不再追讨。', fixed: '【全额发放项目奖金】', failTitle: '白干一季度冤种', failPayout: '亏掉项目奖', failMsg: '漏剪了放弃项目奖条款！辛苦干完的奖金全进老周口袋了！' }
+          ]
+        },
+        winEnding: { emoji: '🏅', title: 'PIP 终结者', payout: 'N+1 + 年假 + 奖金', comment: '不仅掀翻了老周的恶意打 C 骗局，还把 300% 年假折现和项目奖一分不少全拿走！' }
+      },
+
+      {
+        index: 2,
+        badge: '第 3 关 · 终极 2N',
+        title: '铁公鸡总监 · 王总',
+        subtitle: '调岗偏远仓库 + 降薪逼退 · 目标：2N！',
+        bossType: 'wang',
+        bossTag: '王总 · 部门总监',
+        targetPayout: '2N 双倍赔偿',
+        distractLabel: '📞 转头接投资人电话',
+        watchLabel: '👀 抱胸冷眼盯你',
+        stealthWarn: '⚠️ 王总正冷眼盯着你！等他转头接投资人电话时再偷拍！(血压+20)',
+        propLabels: { wall: '招聘海报', leftTime: '门禁撤权', left: '逼退铁证', stealth: '总监邮件' },
+        clues: {
+          wall: {
+            id: 'wall', icon: '📢', name: '原岗招聘截图',
+            title: '撕开墙上最新社招海报',
+            desc: '你的岗位根本没撤销！公司昨天刚在招聘软件挂出高薪招新人！',
+            quote: '“急招！高级核心开发岗（正是你的原岗位），薪资上浮 15%，本周面试！”'
+          },
+          left: {
+            id: 'left', icon: '🚫', name: '撤权逼退铁证',
+            title: '点开桌面门禁与账号通知',
+            desc: '你明明正常到岗，却被王总单方面注销了工位电脑和办公门禁！',
+            quote: '“系统通知：您无权登录办公内网，您的工位已被总监指示清空。”'
+          },
+          stealth: {
+            id: 'stealth', icon: '📧', name: '逼退内部邮件',
+            title: '趁他接电话，火速偷拍《内部邮件》！',
+            desc: '王总发给人事部的绝密逼退指令，铁证如山！',
+            quote: '“把这人调去郊区仓库降薪 40%，逼他自己提离职，一分钱 2N 都别给！”'
+          }
+        },
+        rounds: [
+          {
+            pill: '回合 1/3', payoutAfter: 'N',
+            hint: '先剪断“原岗位已撤销”！再撕开右上墙角【招聘海报】拿到《原岗招聘截图》糊脸！',
+            tokens: [
+              { text: '“业务收缩，你的' },
+              { text: '原岗位已撤销', flawId: 'f1', needCard: 'wall', subtext: '破绽：昨天还在高薪招同岗位！', counterLabel: '✅ 假裁员穿帮！' },
+              { text: '，公司安排你去' }, { text: '郊区仓库', decoy: true }, { text: '锻炼一下。”' }
+            ]
+          },
+          {
+            pill: '回合 2/3 · 双连击', payoutAfter: 'N + 1',
+            hint: '藏了 2 个坑：“正常经营安排”和“无故旷工”！趁王总接电话偷拍右下【总监邮件】，再拿左下《撤权逼退铁证》双连击糊脸！',
+            tokens: [
+              { text: '“调岗降薪是公司' },
+              { text: '正常经营安排', flawId: 'f1', needCard: 'stealth', subtext: '破绽：内部邮件坐实恶意逼退！', counterLabel: '✅ 邮件铁证！' },
+              { text: '，你没去仓库报到已经算' },
+              { text: '无故旷工', flawId: 'f2', needCard: 'left', subtext: '破绽：是你单方撤我权限！', counterLabel: '✅ 撤权反杀！' },
+              { text: '了！”' }
+            ]
+          },
+          {
+            pill: '回合 3/3 · 冲刺 2N', payoutAfter: '2N 双倍赔偿',
+            hint: '剪断“直接辞退通知书”露出【违法解除必须赔 2N】的真相，再甩出《逼退内部邮件》一击绝杀！',
+            tokens: [
+              { text: '“敬酒不吃吃罚酒！我现在就发' },
+              { text: '直接辞退通知书', flawId: 'f1', needCard: 'stealth', subtext: '破绽：恶意逼退+强辞 = 违法赔 2N！', counterLabel: '✅ 喜提 2N！' },
+              { text: '，一分钱' }, { text: '别想拿', decoy: true }, { text: '！”' }
+            ]
+          }
+        ],
+        contract: {
+          title: '《2N 违法解除和解协议》',
+          clauses: [
+            { pre: '一、经双方最终和解，甲方', trap: '仅按 N 标准支付经济补偿', post: '，当日到账。', fixed: '【按 2N 双倍标准赔付】', failTitle: '惨被砍半老实人', failPayout: '少拿一半(仅N)', failMsg: '漏剪了“仅按 N 标准”！好不容易打出来的 2N 直接缩水一半！' },
+            { pre: '二、乙方需在离职前', trap: '向总监书面出具公开道歉信', post: '，方可办理交接。', fixed: '【删除无理道歉条款】', failTitle: '憋屈道歉打工人', failPayout: '2N(丢面子)', failMsg: '漏剪了公开道歉信条款，钱拿到了但尊严被王总踩了一脚！' },
+            { pre: '三、如甲方逾期打款，', trap: '乙方承诺放弃劳动仲裁权利', post: '，双方和平解决。', fixed: '【逾期按日加付违约金】', failTitle: '打白条受害者', failPayout: '空头支票', failMsg: '漏剪了放弃仲裁条款！王总拖着不打款你连仲裁都没法去！' }
+          ]
+        },
+        winEnding: { emoji: '👑', title: '2N 屠龙战神', payout: '2N（双倍全额到账）', comment: '面对恶意调岗和强行撤权毫不手软，用内部邮件当场将王总打到举白旗，满血拿下 2N 传奇战绩！' }
+      }
+    ];
+
+    // ================= STATE =================
+    let clearedLevels = new Set();
+    let curLevelIdx = 0;
+    let state = {};
+    let gazeLoopTimer = null;
+
+    function curLevel() { return LEVELS[curLevelIdx]; }
+
+    // ================= LOBBY =================
+    function openLobby() {
+      clearTimeout(state.typingTimer);
+      clearTimeout(gazeLoopTimer);
+      document.getElementById('ending-modal').classList.add('hidden');
+      document.getElementById('contract-modal').classList.add('hidden');
+      toggleDrawer(false);
+
+      const list = document.getElementById('lobby-list');
+      list.innerHTML = '';
+      LEVELS.forEach((lv, idx) => {
+        const cleared = clearedLevels.has(idx);
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left rounded-xl p-3 border-2 transition flex items-center justify-between gap-2 ${
+          cleared ? 'bg-[#f0fdf4] border-[#16a34a]' : 'bg-[#fffdf9] border-[#c8b69e] hover:border-[#b45309]'
+        }`;
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#fef3c7] text-[#92400e]">${lv.badge}</span>
+              ${cleared ? '<span class="text-[10px] font-black text-[#15803d]">🏆 已通关</span>' : ''}
+            </div>
+            <div class="text-sm font-black text-[#1c1917] truncate">${lv.title}</div>
+            <div class="text-[11px] font-bold text-[#78716c] truncate">${lv.subtitle}</div>
+          </div>
+          <span class="shrink-0 px-2.5 py-1.5 rounded-lg vermilion-btn text-white text-xs font-black">开撕 ➔</span>
+        `;
+        btn.onclick = () => loadLevel(idx);
+        list.appendChild(btn);
+      });
+      document.getElementById('lobby-overlay').classList.remove('hidden');
+    }
+
+    function loadLevel(idx) {
+      initAudio();
+      playSnipSound();
+      curLevelIdx = idx;
+      document.getElementById('lobby-overlay').classList.add('hidden');
+      restartLevel();
+    }
+
+    function goNextLevel() {
+      if (curLevelIdx < LEVELS.length - 1) {
+        loadLevel(curLevelIdx + 1);
+      } else {
+        openLobby();
+      }
+    }
+
+    function restartLevel() {
+      clearTimeout(state.typingTimer);
+      clearTimeout(gazeLoopTimer);
+      const lv = curLevel();
+
+      state = {
+        roundIndex: 0, bp: 20, masks: 3, payout: '¥0',
+        collectedClues: [], exposedFlaws: new Set(), counteredFlaws: new Set(),
+        isDistracted: false, drawerOpen: false, selectedCardId: null,
+        typingTimer: null, isTyping: false, fixedTraps: new Set(), lastFailContext: 'round'
+      };
+
+      // Inject Boss SVG & Level labels
+      document.getElementById('boss-actor').innerHTML = buildBossSVG(lv.bossType);
+      document.getElementById('boss-name-tag').textContent = lv.bossTag;
+      document.getElementById('prop-wall-label').textContent = lv.propLabels.wall;
+      document.getElementById('prop-left-time').textContent = lv.propLabels.leftTime;
+      document.getElementById('prop-left-label').textContent = lv.propLabels.left;
+      document.getElementById('prop-stealth-label').textContent = lv.propLabels.stealth;
+
+      ['prop-wall', 'prop-left', 'prop-stealth'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+      document.getElementById('ending-modal').classList.add('hidden');
+      document.getElementById('contract-modal').classList.add('hidden');
+      toggleDrawer(false);
+
+      startGazeCycle();
+      renderAll();
+      startRoundTyping();
+    }
+
+    // ================= STEALTH GAZE CYCLE =================
+    function startGazeCycle() {
+      clearTimeout(gazeLoopTimer);
+      const toggle = () => {
+        if (state.masks === 0) { state.isDistracted = false; updateGazeUI(); return; }
+        state.isDistracted = !state.isDistracted;
+        updateGazeUI();
+        gazeLoopTimer = setTimeout(toggle, state.isDistracted ? 3300 : 3900);
+      };
+      state.isDistracted = false;
+      updateGazeUI();
+      gazeLoopTimer = setTimeout(toggle, 3200);
+    }
+
+    function updateGazeUI() {
+      const lv = curLevel();
+      const pill = document.getElementById('gaze-pill');
+      const actor = document.getElementById('boss-actor');
+      const nbBg = document.getElementById('nb-pill-bg');
+      const nbText = document.getElementById('nb-pill-text');
+
+      actor.classList.toggle('distracted-mode', state.isDistracted);
+      renderBossVisuals();
+
+      if (state.isDistracted) {
+        pill.textContent = lv.distractLabel;
+        pill.className = 'text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#fef08a] text-[#854d0e] transition-colors';
+        nbBg.setAttribute('fill', '#15803d'); nbText.setAttribute('fill', '#fef08a'); nbText.textContent = '✨ 趁现在偷翻！';
+      } else {
+        pill.textContent = lv.watchLabel;
+        pill.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#e2e8f0] text-[#475569] transition-colors';
+        nbBg.setAttribute('fill', '#1e293b'); nbText.setAttribute('fill', '#fca5a5'); nbText.textContent = '👀 在看，别翻';
+      }
+    }
+
+    // ================= RENDER HUD & BOSS EXPRESSIONS =================
+    function renderAll() { renderHUD(); renderBossVisuals(); renderDrawerCards(); updateDeskHint(); }
+
+    function renderHUD() {
+      const payoutEl = document.getElementById('hud-payout');
+      if (payoutEl.textContent !== state.payout) {
+        payoutEl.textContent = state.payout;
+        payoutEl.classList.remove('anim-pop-gold'); void payoutEl.offsetWidth; payoutEl.classList.add('anim-pop-gold');
+      }
+      document.getElementById('hud-bp-text').textContent = state.bp;
+      document.getElementById('hud-bp-bar').style.width = Math.min(100, state.bp) + '%';
+      document.getElementById('hud-masks').innerHTML = [0, 1, 2].map(i =>
+        i < state.masks ? '<span>🎭</span>' : '<span class="opacity-25 grayscale">💔</span>'
+      ).join('');
+    }
+
+    function renderBossVisuals() {
+      const root = document.getElementById('boss-actor');
+      const q = sel => root.querySelector(sel);
+      if (!q('#expr-calm')) return;
+      const showSip = state.isDistracted && state.masks > 0;
+      q('#expr-sip').classList.toggle('hidden', !showSip);
+      q('#expr-calm').classList.toggle('hidden', showSip || state.masks !== 3);
+      q('#expr-stiff').classList.toggle('hidden', showSip || state.masks !== 2);
+      q('#expr-panic').classList.toggle('hidden', showSip || state.masks !== 1);
+      q('#expr-defeat').classList.toggle('hidden', state.masks !== 0);
+      q('#boss-surrender').classList.toggle('hidden', state.masks !== 0);
+      q('#str-r').setAttribute('opacity', state.masks <= 1 ? '0.1' : '0.7');
+    }
+
+    function updateDeskHint() {
+      const lv = curLevel();
+      const left = 3 - state.collectedClues.length;
+      document.getElementById('desk-hint-bar').textContent = left > 0
+        ? `会议室藏着 ${left} 件证据（${lv.propLabels.wall} / ${lv.propLabels.left} / ${lv.propLabels.stealth}）`
+        : '✨ 3 件核心证据已集齐！打开右上书签拖去糊脸！';
+    }
+
+    // ================= TYPEWRITER & WORD CUTTING =================
+    function startRoundTyping() {
+      clearTimeout(state.typingTimer);
+      const round = curLevel().rounds[state.roundIndex];
+      document.getElementById('round-pill').textContent = round.pill;
+      const box = document.getElementById('bubble-text');
+      box.innerHTML = ''; state.isTyping = true;
+
+      const fullStr = round.tokens.map(t => t.text).join('');
+      let charIdx = 0;
+      const step = () => {
+        if (charIdx <= fullStr.length) {
+          box.textContent = fullStr.slice(0, charIdx) + (charIdx < fullStr.length ? '▍' : '');
+          if (charIdx % 2 === 0 && charIdx < fullStr.length) playTypeTick();
+          charIdx++;
+          state.typingTimer = setTimeout(step, 30);
+        } else {
+          state.isTyping = false;
+          renderInteractiveBubble();
+        }
+      };
+      step();
+    }
+
+    function renderInteractiveBubble() {
+      const round = curLevel().rounds[state.roundIndex];
+      const box = document.getElementById('bubble-text');
+      box.innerHTML = '';
+
+      round.tokens.forEach(tok => {
+        if (tok.flawId) {
+          if (state.counteredFlaws.has(tok.flawId)) {
+            const span = document.createElement('span');
+            span.className = 'word-countered'; span.textContent = tok.counterLabel;
+            box.appendChild(span);
+          } else if (state.exposedFlaws.has(tok.flawId)) {
+            const span = document.createElement('span');
+            span.className = 'word-exposed cursor-pointer'; span.dataset.flawId = tok.flawId;
+            span.innerHTML = `<span>🎯</span><span>${tok.subtext}</span>`;
+            span.onclick = () => {
+              if (state.selectedCardId) attemptCounter(tok.flawId, state.selectedCardId);
+              else { toggleDrawer(true); spawnFloatFeedback('👉 从右侧拖出对应证据卡糊上来！', '#b45309'); }
+            };
+            box.appendChild(span);
+          } else {
+            const span = document.createElement('span');
+            span.className = 'word-chip'; span.textContent = tok.text;
+            span.onclick = e => cutFlawToken(tok, e);
+            box.appendChild(span);
+          }
+        } else if (tok.decoy) {
+          const span = document.createElement('span');
+          span.className = 'word-chip'; span.textContent = tok.text;
+          span.onclick = () => cutDecoyToken(tok.text);
+          box.appendChild(span);
+        } else {
+          box.appendChild(document.createTextNode(tok.text));
+        }
+      });
+
+      const total = round.tokens.filter(t => t.flawId).length;
+      const exposed = round.tokens.filter(t => t.flawId && state.exposedFlaws.has(t.flawId)).length;
+      document.getElementById('bubble-subhint').textContent = exposed === 0
+        ? `✂️ 找出这句话里的破绽词（共 ${total} 处），点击一刀剪断！`
+        : `🗂️ 破绽已露！从右上书签拖出对应证据卡糊到红框上！`;
+    }
+
+    function spawnPaperBurst(clientX, clientY) {
+      const shell = document.getElementById('game-shell');
+      const rect = shell.getBoundingClientRect();
+      const x = clientX - rect.left, y = clientY - rect.top;
+      const colors = ['#dc2626', '#f59e0b', '#f7f2e8', '#475569'];
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement('div');
+        const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.4, dist = 28 + Math.random() * 30;
+        p.className = 'absolute z-50 w-2.5 h-2.5 rounded-[2px] pointer-events-none anim-confetti';
+        p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.backgroundColor = colors[i % colors.length];
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px'); p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        p.style.setProperty('--rot', (Math.random() * 320 - 160) + 'deg');
+        shell.appendChild(p); setTimeout(() => p.remove(), 580);
+      }
+    }
+
+    function cutFlawToken(tok, e) {
+      if (state.isTyping) return;
+      playSnipSound(); if (e) spawnPaperBurst(e.clientX, e.clientY);
+      state.exposedFlaws.add(tok.flawId); renderInteractiveBubble();
+      spawnFloatFeedback('✂️ 精准剪出破绽！', '#dc2626');
+      const tab = document.getElementById('tab-evidence');
+      tab.classList.remove('anim-wiggle'); void tab.offsetWidth; tab.classList.add('anim-wiggle');
+      if (state.collectedClues.length > 0 && !state.drawerOpen) toggleDrawer(true);
+    }
+
+    function cutDecoyToken(word) {
+      if (state.isTyping) return;
+      playBuzzError();
+      addBloodPressure(15, `对方冷笑：“‘${word}’有什么问题？别太敏感！” (血压+15)`);
+    }
+
+    // ================= PROPS & STEALTH =================
+    function interactProp(slot) {
+      const lv = curLevel();
+      const clue = lv.clues[slot];
+      if (!clue || state.collectedClues.includes(slot)) return;
+
+      if (slot === 'stealth' && !state.isDistracted) {
+        playBuzzError(); shakeActor();
+        addBloodPressure(20, lv.stealthWarn);
+        return;
+      }
+
+      playSnipSound();
+      state.collectedClues.push(slot);
+      document.getElementById(`prop-${slot}`).classList.add('hidden');
+      renderDrawerCards(); updateDeskHint();
+
+      document.getElementById('clue-modal-icon').textContent = clue.icon;
+      document.getElementById('clue-modal-title').textContent = clue.title;
+      document.getElementById('clue-modal-desc').textContent = clue.desc;
+      document.getElementById('clue-modal-quote').textContent = clue.quote;
+      document.getElementById('clue-modal').classList.remove('hidden');
+    }
+
+    function closeClueModal() {
+      document.getElementById('clue-modal').classList.add('hidden');
+      const tab = document.getElementById('tab-evidence');
+      tab.classList.remove('anim-wiggle'); void tab.offsetWidth; tab.classList.add('anim-wiggle');
+    }
+
+    // ================= DRAWER & DRAG-TO-SLAM =================
+    function toggleDrawer(force) {
+      state.drawerOpen = typeof force === 'boolean' ? force : !state.drawerOpen;
+      document.getElementById('evidence-drawer').classList.toggle('translate-x-full', !state.drawerOpen);
+    }
+
+    function renderDrawerCards() {
+      const lv = curLevel();
+      document.getElementById('tab-count').textContent = `${state.collectedClues.length}/3`;
+      const container = document.getElementById('drawer-cards');
+      container.innerHTML = '';
+      if (state.collectedClues.length === 0) {
+        container.innerHTML = `<div class="text-[11px] text-[#78716c] text-center py-4 border border-dashed border-[#c8b69e] rounded-xl">暂无证据<br/>快去翻找会议室！</div>`;
+        return;
+      }
+      state.collectedClues.forEach(slot => {
+        const clue = lv.clues[slot];
+        const isSel = state.selectedCardId === slot;
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-2 border-2 cursor-grab active:cursor-grabbing transition flex items-center gap-2 touch-none ${
+          isSel ? 'bg-[#fef2f2] border-[#dc2626] shadow-md' : 'bg-[#fffbeb] border-[#d97706] hover:bg-[#fef3c7]'
+        }`;
+        card.innerHTML = `<span class="text-xl leading-none">${clue.icon}</span><div class="min-w-0"><div class="text-xs font-black text-[#1c1917] truncate">${clue.name}</div><div class="text-[10px] text-[#92400e] font-bold">拖拽糊脸</div></div>`;
+        card.addEventListener('pointerdown', e => startCardDrag(e, clue));
+        container.appendChild(card);
+      });
+    }
+
+    let draggingClue = null, dragMoved = false, dragStartPos = { x: 0, y: 0 };
+
+    function startCardDrag(e, clue) {
+      e.preventDefault(); initAudio();
+      draggingClue = clue; dragMoved = false; dragStartPos = { x: e.clientX, y: e.clientY };
+      const ghost = document.getElementById('drag-ghost');
+      document.getElementById('ghost-icon').textContent = clue.icon;
+      document.getElementById('ghost-name').textContent = clue.name;
+      ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+      window.addEventListener('pointermove', onCardDragMove);
+      window.addEventListener('pointerup', onCardDragEnd);
+    }
+
+    function onCardDragMove(e) {
+      if (!draggingClue) return;
+      const ghost = document.getElementById('drag-ghost');
+      if (Math.hypot(e.clientX - dragStartPos.x, e.clientY - dragStartPos.y) > 8) { dragMoved = true; ghost.classList.remove('hidden'); }
+      ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
+      document.querySelectorAll('.word-exposed').forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.classList.toggle('drop-hover', e.clientX >= r.left - 14 && e.clientX <= r.right + 14 && e.clientY >= r.top - 14 && e.clientY <= r.bottom + 14);
+      });
+    }
+
+    function onCardDragEnd(e) {
+      window.removeEventListener('pointermove', onCardDragMove);
+      window.removeEventListener('pointerup', onCardDragEnd);
+      document.getElementById('drag-ghost').classList.add('hidden');
+      const clue = draggingClue; draggingClue = null; if (!clue) return;
+
+      if (!dragMoved) {
+        state.selectedCardId = state.selectedCardId === clue.id ? null : clue.id;
+        renderDrawerCards();
+        if (state.selectedCardId) spawnFloatFeedback(`已选中【${clue.name}】，点红框糊脸！`, '#92400e');
+        return;
+      }
+
+      let droppedFlawId = null;
+      document.querySelectorAll('.word-exposed').forEach(el => {
+        el.classList.remove('drop-hover');
+        const r = el.getBoundingClientRect();
+        if (e.clientX >= r.left - 18 && e.clientX <= r.right + 18 && e.clientY >= r.top - 18 && e.clientY <= r.bottom + 18) droppedFlawId = el.dataset.flawId;
+      });
+      if (droppedFlawId) attemptCounter(droppedFlawId, clue.id);
+    }
+
+    function attemptCounter(flawId, cardId) {
+      const lv = curLevel();
+      const round = lv.rounds[state.roundIndex];
+      const tok = round.tokens.find(t => t.flawId === flawId);
+      if (!tok) return;
+
+      if (tok.needCard === cardId) {
+        playSlamSound(); shakeActor();
+        state.counteredFlaws.add(flawId); state.selectedCardId = null;
+        renderInteractiveBubble(); renderDrawerCards();
+        spawnSlamBanner(lv.clues[cardId].icon, `【${lv.clues[cardId].name}】命中！`);
+        if (round.tokens.filter(t => t.flawId).every(t => state.counteredFlaws.has(t.flawId))) {
+          toggleDrawer(false);
+          completeCurrentRound();
+        }
+      } else {
+        playBuzzError();
+        addBloodPressure(12, `这张【${lv.clues[cardId].name}】对不上这个破绽！(血压+12)`);
+      }
+    }
+
+    function completeCurrentRound() {
+      const lv = curLevel();
+      const round = lv.rounds[state.roundIndex];
+      playCoinSound();
+      state.payout = round.payoutAfter;
+      state.masks = Math.max(0, state.masks - 1);
+      renderHUD(); renderBossVisuals();
+
+      if (state.roundIndex < lv.rounds.length - 1) {
+        setTimeout(() => {
+          state.roundIndex++; state.exposedFlaws.clear(); state.counteredFlaws.clear();
+          startRoundTyping();
+        }, 1250);
+      } else {
+        setTimeout(() => openContractModal(), 1350);
+      }
+    }
+
+    // ================= FEEDBACK & UNOBSTRUCTED "啪!" VFX =================
+    function addBloodPressure(delta, msg) {
+      state.bp = Math.min(100, state.bp + delta); renderHUD();
+      spawnFloatFeedback(msg, '#dc2626');
+      if (state.bp >= 100) {
+        state.lastFailContext = 'round';
+        setTimeout(() => showEnding({ emoji: '🌋', title: '血压爆表·社死离场', payout: '¥0', comment: '乱剪客套话或偷看被抓包导致血压破百！职场谈判切记：稳住心态，只剪真破绽！', canRevive: true, isWin: false }), 650);
+      }
+    }
+
+    function shakeActor() {
+      const actor = document.getElementById('boss-actor');
+      actor.classList.remove('anim-shake'); void actor.offsetWidth; actor.classList.add('anim-shake');
+    }
+
+    function spawnFloatFeedback(text, color) {
+      const layer = document.getElementById('feedback-layer');
+      const el = document.createElement('div');
+      el.className = 'absolute bottom-[214px] left-1/2 -translate-x-1/2 paper-ui px-3 py-1 rounded-full border-2 text-[11px] font-black shadow-lg anim-float-feedback whitespace-nowrap max-w-[90%] truncate text-center';
+      el.style.borderColor = color; el.style.color = color; el.textContent = text;
+      layer.appendChild(el); setTimeout(() => el.remove(), 1200);
+    }
+
+    function spawnSlamBanner(icon, title) {
+      const layer = document.getElementById('feedback-layer');
+      const burst = document.createElement('div');
+      burst.className = 'absolute top-[37%] left-[6%] pointer-events-none anim-slam';
+      burst.innerHTML = `
+        <svg width="96" height="96" viewBox="0 0 100 100" style="filter: drop-shadow(0 6px 10px rgba(127,29,29,0.4));">
+          <polygon points="50,4 61,28 88,16 74,40 97,52 72,62 84,86 58,74 48,97 38,73 14,84 26,60 3,48 28,38 16,14 42,27" fill="#facc15" stroke="#dc2626" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="50,15 58,33 77,25 67,43 85,52 66,59 75,77 56,67 48,85 41,66 23,74 32,57 15,48 33,40 25,23 43,32" fill="#dc2626"/>
+          <text x="50" y="61" text-anchor="middle" font-size="28" font-weight="900" fill="#fffbeb" transform="rotate(-10 50 50)">啪!</text>
+        </svg>`;
+      layer.appendChild(burst);
+
+      const tag = document.createElement('div');
+      tag.className = 'absolute bottom-[204px] left-1/2 -translate-x-1/2 vermilion-btn text-white px-3 py-1 rounded-lg border-2 border-[#fef3c7] flex items-center gap-1.5 whitespace-nowrap anim-slam';
+      tag.innerHTML = `<span class="text-sm leading-none">${icon}</span><span class="text-[11px] font-black">${title}</span>`;
+      layer.appendChild(tag);
+
+      const shellRect = document.getElementById('game-shell').getBoundingClientRect();
+      spawnPaperBurst(shellRect.left + shellRect.width * 0.28, shellRect.top + shellRect.height * 0.44);
+      setTimeout(() => { burst.remove(); tag.remove(); }, 1050);
+    }
+
+    // ================= FINAL CONTRACT (DATA-DRIVEN 3 TRAPS) =================
+    function openContractModal() {
+      const lv = curLevel();
+      state.fixedTraps.clear();
+      document.getElementById('contract-title').textContent = lv.contract.title;
+      document.getElementById('contract-progress').textContent = '已揪出 0/3 坑';
+      document.getElementById('contract-tip').textContent = '逐句细读协议，发现坑人条款直接点击，用剪刀咔嚓改章！';
+
+      const body = document.getElementById('contract-body');
+      body.innerHTML = `<p class="font-bold text-[#57534e]">甲方：纸片科技有限公司 &nbsp;|&nbsp; 乙方：尊贵的打工人</p>`;
+      lv.contract.clauses.forEach((c, idx) => {
+        const p = document.createElement('p');
+        p.innerHTML = `${c.pre}<span id="ctrap-${idx}" onclick="fixContractTrap(${idx})" class="contract-trap">${c.trap}</span>${c.post}`;
+        body.appendChild(p);
+      });
+      document.getElementById('contract-modal').classList.remove('hidden');
+    }
+
+    function fixContractTrap(idx) {
+      if (state.fixedTraps.has(idx)) return;
+      playSnipSound();
+      state.fixedTraps.add(idx);
+      const el = document.getElementById(`ctrap-${idx}`);
+      el.className = 'contract-fixed';
+      el.textContent = curLevel().contract.clauses[idx].fixed;
+      document.getElementById('contract-progress').textContent = `已揪出 ${state.fixedTraps.size}/3 坑`;
+      if (state.fixedTraps.size === 3) {
+        playCoinSound();
+        document.getElementById('contract-tip').textContent = '🎉 3 处隐藏陷阱已全部剪除！可以体面签字了！';
+      }
+    }
+
+    function signContract() {
+      const lv = curLevel();
+      document.getElementById('contract-modal').classList.add('hidden');
+      for (let i = 0; i < lv.contract.clauses.length; i++) {
+        if (!state.fixedTraps.has(i)) {
+          const c = lv.contract.clauses[i];
+          state.lastFailContext = 'contract';
+          playSlamSound();
+          showEnding({ emoji: '😱', title: c.failTitle, payout: c.failPayout, comment: c.failMsg, canRevive: true, isWin: false });
+          return;
+        }
+      }
+      playCoinSound();
+      clearedLevels.add(curLevelIdx);
+      showEnding({ ...lv.winEnding, canRevive: false, isWin: true });
+    }
+
+    function showEnding(end) {
+      document.getElementById('end-emoji').textContent = end.emoji;
+      document.getElementById('end-title').textContent = end.title;
+      document.getElementById('end-payout').textContent = end.payout;
+      document.getElementById('end-comment').textContent = end.comment;
+      document.getElementById('btn-ad-revive').classList.toggle('hidden', !end.canRevive);
+      document.getElementById('btn-next-level').classList.toggle('hidden', !(end.isWin && curLevelIdx < LEVELS.length - 1));
+      document.getElementById('ending-modal').classList.remove('hidden');
+    }
+
+    function reviveFromBadEnd() {
+      playSnipSound();
+      document.getElementById('ending-modal').classList.add('hidden');
+      if (state.lastFailContext === 'contract') openContractModal();
+      else { state.bp = 35; renderHUD(); }
+    }
+
+    function showHintModal() {
+      document.getElementById('hint-text').textContent = curLevel().rounds[state.roundIndex].hint;
+      document.getElementById('hint-modal').classList.remove('hidden');
+    }
+
+    // Boot to Level Select Lobby
+    openLobby();
+  </script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《N+1 谈判大师》抖音/小红书 5 张高清图文素材</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: var(--background, #181615);
+      color: var(--foreground, #f5f0e6);
+    }
+    .slide-card {
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 bg-[var(--background)] text-[var(--foreground)]">
+  <div class="max-w-5xl mx-auto space-y-5">
+    <!-- Top Header & Batch Export -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-lg sm:text-xl font-black tracking-tight">《N+1 谈判大师》抖音 / 小红书 5 张高清图文套图</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">标准 3:4 黄金比例（1080 × 1440 px），点击下方按钮可直接下载高清 PNG 原图发笔记</p>
+      </div>
+      <button onclick="downloadAllSlides()" class="px-4 py-2 rounded-xl bg-[#c83e2b] hover:bg-[#b53322] text-white text-xs font-black shadow-md transition active:scale-95">
+        📥 一键导出全部 5 张高清 PNG
+      </button>
+    </div>
+
+    <!-- 5 Slides Responsive Grid -->
+    <div id="slides-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 'slide1_cover',
+        label: '图 1 · 爆款封面（吸睛钩子）',
+        svg: `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3ece1"/>
+      <stop offset="60%" stop-color="#e8decb"/>
+      <stop offset="100%" stop-color="#d4c4ac"/>
+    </linearGradient>
+    <linearGradient id="glass1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9e4e8"/>
+      <stop offset="100%" stop-color="#b4c5ce"/>
+    </linearGradient>
+    <linearGradient id="blazer1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e697d"/>
+      <stop offset="100%" stop-color="#314657"/>
+    </linearGradient>
+    <linearGradient id="skin1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fce3cf"/>
+      <stop offset="100%" stop-color="#f2cbb0"/>
+    </linearGradient>
+    <filter id="sh1" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1e130c" flood-opacity="0.28"/>
+    </filter>
+    <filter id="shsm1" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1e130c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Shadowbox Background -->
+  <rect width="1080" height="1440" fill="url(#bg1)"/>
+  <rect x="28" y="28" width="1024" height="1384" rx="28" fill="none" stroke="#c3b097" stroke-width="14"/>
+
+  <!-- Office Frosted Glass & Warm Wood Frame -->
+  <rect x="64" y="340" width="460" height="760" fill="url(#glass1)" filter="url(#shsm1)"/>
+  <rect x="64" y="540" width="460" height="28" fill="#f8fafc" opacity="0.5"/>
+  <rect x="64" y="600" width="460" height="36" fill="#f8fafc" opacity="0.5"/>
+  <rect x="64" y="340" width="460" height="760" fill="none" stroke="#b99068" stroke-width="18"/>
+
+  <!-- Monstera Plant Right -->
+  <g transform="translate(820, 740)" filter="url(#shsm1)">
+    <path d="M50 80 Q-20 -60 60 -120 Q130 -60 80 80 Z" fill="#5b846b"/>
+    <path d="M90 80 Q150 -50 210 -20 Q220 50 105 90 Z" fill="#6f9c81"/>
+    <polygon points="20,76 155,76 135,210 40,210" fill="#c7694b"/>
+    <rect x="10" y="56" width="155" height="28" rx="8" fill="#d97b5d"/>
+  </g>
+
+  <!-- TOP BOLD EDITORIAL TITLE -->
+  <g transform="translate(540, 128)" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="-250" y="-54" width="500" height="58" rx="29" fill="#1e293b"/>
+    <text x="0" y="-14" font-size="30" font-weight="800" fill="#fef08a" letter-spacing="2">独立开发 · 立体剪纸风小游戏</text>
+    <text x="0" y="96" font-size="88" font-weight="900" fill="#1c1917" letter-spacing="2">手撕 HR 拿 N+1</text>
+    <text x="0" y="172" font-size="44" font-weight="800" fill="#b91c1c">拒绝画饼！第 1 关你能谈到多少？</text>
+  </g>
+
+  <!-- CENTER HERO: HRBP LISA (Panicked Cracked State!) -->
+  <g transform="translate(220, 445) scale(2.15)" filter="url(#sh1)">
+    <!-- Blazer Torso -->
+    <path d="M84 204 Q56 244 62 325 L104 325 L106 232 Z" fill="#3a5163"/>
+    <path d="M216 204 Q244 244 238 325 L196 325 L194 232 Z" fill="#3a5163"/>
+    <path d="M82 200 Q150 180 218 200 L226 335 L74 335 Z" fill="url(#blazer1)"/>
+    <polygon points="122,188 178,188 150,278" fill="#fdfbf7"/>
+    <path d="M118 192 L150 278 L112 248 L104 214 Z" fill="#5d7c94"/>
+    <path d="M182 192 L150 278 L188 248 L196 214 Z" fill="#5d7c94"/>
+    <path d="M132 188 L148 268 L152 268 L168 188" fill="none" stroke="#d9b98b" stroke-width="5.5"/>
+    <rect x="137" y="268" width="26" height="36" rx="4" fill="#f7f1e3" stroke="#cbb595" stroke-width="1.2"/>
+
+    <!-- Head + Sharp Executive Bun -->
+    <ellipse cx="186" cy="148" rx="18" ry="15" fill="#1b181a"/>
+    <path d="M103 114 C101 66, 120 48, 150 48 C180 48, 199 66, 197 114 C196 134, 188 152, 178 160 L122 160 C112 152, 104 134, 103 114 Z" fill="#1e1b1d"/>
+    <rect x="137" y="156" width="26" height="38" rx="10" fill="#e8be9e"/>
+    <ellipse cx="106" cy="123" rx="6.5" ry="10.5" fill="#f2cbb0"/>
+    <ellipse cx="194" cy="123" rx="6.5" ry="10.5" fill="#f2cbb0"/>
+    <circle cx="106" cy="134" r="3.4" fill="#fffdf7"/>
+    <circle cx="194" cy="134" r="3.4" fill="#fffdf7"/>
+    <path d="M108 106 Q108 66 150 66 Q192 66 192 106 Q192 158 150 166 Q108 158 108 106 Z" fill="url(#skin1)"/>
+    <ellipse cx="122" cy="130" rx="9" ry="5" fill="#f08b7d" opacity="0.28"/>
+    <ellipse cx="178" cy="130" rx="9" ry="5" fill="#f08b7d" opacity="0.28"/>
+    <!-- Alarmed Panicked Expression -->
+    <path d="M119 96 Q130 92 139 99" fill="none" stroke="#2c2427" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M161 99 Q170 92 181 96" fill="none" stroke="#2c2427" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="130" cy="114" r="6" fill="#fff" stroke="#1e1b1e" stroke-width="2"/>
+    <circle cx="130" cy="114" r="2.2" fill="#1e1b1e"/>
+    <circle cx="170" cy="114" r="6" fill="#fff" stroke="#1e1b1e" stroke-width="2"/>
+    <circle cx="170" cy="114" r="2.2" fill="#1e1b1e"/>
+    <path d="M137 146 Q143 140 150 145 Q157 150 163 143" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Cracks & Sweat -->
+    <path d="M174 121 L166 132 L176 139 L167 149" fill="none" stroke="#7f1d1d" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M185 96 Q190 105 185 110 Q180 105 185 96 Z" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+    <!-- Crisp 3:7 Hair -->
+    <path d="M134 52 C112 56, 102 78, 104 114 C109 98, 114 82, 134 72 Z" fill="#231f22"/>
+    <path d="M134 52 C164 47, 198 62, 196 114 C191 96, 184 82, 166 76 C152 72, 140 72, 134 72 Z" fill="#231f22"/>
+  </g>
+
+  <!-- COMIC "啪!" IMPACT STARBURST (Left of cheek, unobstructed!) -->
+  <g transform="translate(86, 540) rotate(-10)" filter="url(#sh1)">
+    <polygon points="130,10 158,72 228,42 192,104 252,135 187,161 218,223 151,192 125,252 99,190 36,218 68,156 8,125 73,99 42,36 109,70"
+      fill="#facc15" stroke="#dc2626" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="130,38 151,85 200,64 174,111 221,135 171,153 195,200 145,174 125,221 106,172 59,192 83,148 39,125 85,104 64,59 112,83"
+      fill="#dc2626"/>
+    <text x="128" y="160" text-anchor="middle" font-size="78" font-weight="900" fill="#fffbeb" font-family="'PingFang SC','Microsoft YaHei',sans-serif">啪!</text>
+  </g>
+
+  <!-- PAYOUT BADGE (Top Right) -->
+  <g transform="translate(720, 460) rotate(7)" filter="url(#shsm1)">
+    <rect x="0" y="0" width="280" height="114" rx="22" fill="#fffbeb" stroke="#d97706" stroke-width="6"/>
+    <text x="140" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#92400e" font-family="'PingFang SC','Microsoft YaHei',sans-serif">赔偿金飙升</text>
+    <text x="140" y="96" text-anchor="middle" font-size="48" font-weight="900" fill="#b45309" font-family="'PingFang SC','Microsoft YaHei',sans-serif">¥0 ➔ N+1</text>
+  </g>
+
+  <!-- FOREGROUND WALNUT DESK -->
+  <polygon points="0,1115 1080,1085 1080,1440 0,1440" fill="#7c5a3e" filter="url(#sh1)"/>
+  <polygon points="0,1115 1080,1085 1080,1118 0,1148" fill="#a8805e"/>
+
+  <!-- BOTTOM CALLOUT BANNER -->
+  <g transform="translate(540, 1275)" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" filter="url(#shsm1)">
+    <rect x="-440" y="-76" width="880" height="148" rx="28" fill="#fbf7f0" stroke="#c8b69e" stroke-width="5"/>
+    <text x="0" y="-12" font-size="38" font-weight="900" fill="#1c1917">✂️ 剪断画饼黑话 · 潜行偷翻底牌 · 合同找茬</text>
+    <text x="0" y="46" font-size="30" font-weight="800" fill="#b91c1c">左滑看玩法，你能全额拿走 N+1 吗？ ➔</text>
+  </g>
+</svg>`
+      },
+      {
+        id: 'slide2_stealth',
+        label: '图 2 · 玩法1：趁她喝咖啡偷翻本',
+        svg: `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5efe4"/>
+      <stop offset="100%" stop-color="#e3d7c5"/>
+    </linearGradient>
+    <filter id="sh2" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e130c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1440" fill="url(#bg2)"/>
+  <rect x="28" y="28" width="1024" height="1384" rx="28" fill="none" stroke="#c3b097" stroke-width="14"/>
+
+  <!-- Header -->
+  <g transform="translate(540, 130)" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="-180" y="-50" width="360" height="54" rx="27" fill="#b45309"/>
+    <text x="0" y="-12" font-size="30" font-weight="900" fill="#fffbeb">玩法亮点 01 / 03</text>
+    <text x="0" y="90" font-size="68" font-weight="900" fill="#1c1917">别再点 A/B/C 了！</text>
+    <text x="0" y="160" font-size="40" font-weight="800" fill="#57534e">趁她低头喝咖啡，偷翻 HR 内部本！</text>
+  </g>
+
+  <!-- Main Illustrated Card: Lisa Sipping Coffee + Stealth Timing -->
+  <g transform="translate(80, 345)" filter="url(#sh2)">
+    <rect width="920" height="520" rx="34" fill="#fbf7f0" stroke="#c8b69e" stroke-width="5"/>
+    <!-- Left Side: Lisa Sipping Pose -->
+    <g transform="translate(65, 30) scale(1.45)">
+      <path d="M82 200 Q150 180 218 200 L226 320 L74 320 Z" fill="#425b6e"/>
+      <polygon points="122,188 178,188 150,272" fill="#ffffff"/>
+      <ellipse cx="186" cy="148" rx="18" ry="15" fill="#1b181a"/>
+      <path d="M103 114 C101 66, 120 48, 150 48 C180 48, 199 66, 197 114 C196 134, 188 152, 178 160 L122 160 Z" fill="#1e1b1d"/>
+      <rect x="137" y="156" width="26" height="36" rx="10" fill="#e8be9e"/>
+      <path d="M108 106 Q108 66 150 66 Q192 66 192 106 Q192 158 150 166 Q108 158 108 106 Z" fill="#f7d7be"/>
+      <!-- Downcast eyes sipping -->
+      <path d="M120 113 Q130 119 139 113" fill="none" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M161 113 Q170 119 180 113" fill="none" stroke="#1e1b1e" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M134 52 C112 56, 102 78, 104 114 C109 98, 114 82, 134 72 Z" fill="#231f22"/>
+      <path d="M134 52 C164 47, 198 62, 196 114 C191 96, 184 82, 166 76 C152 72, 140 72, 134 72 Z" fill="#231f22"/>
+      <!-- Articulated Arm Lifting Mug -->
+      <path d="M206 198 C228 206, 246 238, 242 266 C236 278, 218 278, 210 264 L196 220 Z" fill="#3a5163"/>
+      <path d="M238 264 C228 278, 208 272, 196 246 L176 188 L198 178 L234 244 Z" fill="#4e697d"/>
+      <polygon points="175,189 197,178 193,169 172,180" fill="#ffffff"/>
+      <rect x="132" y="140" width="38" height="40" rx="6" fill="#faf6ef" stroke="#d4c7b4" stroke-width="1.5"/>
+      <rect x="132" y="152" width="38" height="14" fill="#d97757"/>
+      <path d="M174 179 C170 168, 174 156, 184 155 C192 155, 196 164, 194 176 Z" fill="#f5d2b8"/>
+    </g>
+
+    <!-- Right Side: Timing Callouts -->
+    <g transform="translate(500, 72)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+      <rect x="0" y="0" width="365" height="150" rx="22" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+      <text x="28" y="54" font-size="34" font-weight="900" fill="#166534">☕ 机会来了！</text>
+      <text x="28" y="102" font-size="26" font-weight="700" fill="#14532d">趁她低头喝咖啡的 3 秒，</text>
+      <text x="28" y="134" font-size="26" font-weight="700" fill="#14532d">火速偷翻桌面 HR 内部本！</text>
+
+      <rect x="0" y="185" width="365" height="150" rx="22" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>
+      <text x="28" y="239" font-size="34" font-weight="900" fill="#991b1b">👀 硬翻必翻车！</text>
+      <text x="28" y="287" font-size="26" font-weight="700" fill="#7f1d1d">她盯着你时敢乱翻本子？</text>
+      <text x="28" y="319" font-size="26" font-weight="700" fill="#7f1d1d">当场抓包，血压瞬间 +20！</text>
+    </g>
+  </g>
+
+  <!-- Bottom Card: Revealed Secret Sticky Note -->
+  <g transform="translate(80, 915)" filter="url(#sh2)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="920" height="425" rx="34" fill="#3b4f61" stroke="#283745" stroke-width="6"/>
+    <text x="56" y="76" font-size="34" font-weight="900" fill="#e2e8f0">📓 偷拍到的《HR 预算底牌》：</text>
+    <g transform="translate(56, 110) rotate(-1.2)">
+      <rect width="808" height="260" rx="16" fill="#fef08a" stroke="#eab308" stroke-width="5"/>
+      <text x="42" y="74" font-size="36" font-weight="900" fill="#854d0e">Q4 降本增效内部指标（绝密）</text>
+      <text x="42" y="142" font-size="34" font-weight="800" fill="#451a03">• 本组需优化 2 人，审批上限：N + 1</text>
+      <text x="42" y="206" font-size="34" font-weight="900" fill="#b91c1c">• 话术要求：装穷卖惨，尽量压到 0 或 0.5N！</text>
+    </g>
+  </g>
+</svg>`
+      },
+      {
+        id: 'slide3_cut_slam',
+        label: '图 3 · 玩法2：剪刀抓错 + 证据糊脸',
+        svg: `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5efe4"/>
+      <stop offset="100%" stop-color="#e3d7c5"/>
+    </linearGradient>
+    <filter id="sh3" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e130c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1440" fill="url(#bg3)"/>
+  <rect x="28" y="28" width="1024" height="1384" rx="28" fill="none" stroke="#c3b097" stroke-width="14"/>
+
+  <!-- Header -->
+  <g transform="translate(540, 130)" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="-180" y="-50" width="360" height="54" rx="27" fill="#c83e2b"/>
+    <text x="0" y="-12" font-size="30" font-weight="900" fill="#fffbeb">玩法亮点 02 / 03</text>
+    <text x="0" y="90" font-size="68" font-weight="900" fill="#1c1917">一刀剪断画饼黑话</text>
+    <text x="0" y="160" font-size="40" font-weight="800" fill="#57534e">把证据剪纸狠狠拍在她脸上！</text>
+  </g>
+
+  <!-- Step 1: Cuttable Speech Bubble -->
+  <g transform="translate(80, 355)" filter="url(#sh3)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="920" height="330" rx="32" fill="#fbf7f0" stroke="#c8b69e" stroke-width="5"/>
+    <text x="44" y="64" font-size="30" font-weight="900" fill="#1e293b">STEP 1 · 自己找话术漏洞，点击一刀剪断！</text>
+    <text x="44" y="144" font-size="42" font-weight="800" fill="#292524">“咱们好聚好散，你签个</text>
+    <!-- Highlighted Cut Flaw Box -->
+    <rect x="495" y="92" width="375" height="72" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="4" stroke-dasharray="10 6"/>
+    <text x="682" y="142" text-anchor="middle" font-size="40" font-weight="900" fill="#b91c1c">✂️ 个人原因离职</text>
+    <text x="44" y="218" font-size="42" font-weight="800" fill="#292524">，下家背调我帮你写漂亮点呀～”</text>
+    <rect x="44" y="246" width="832" height="56" rx="14" fill="#fef3c7"/>
+    <text x="460" y="284" text-anchor="middle" font-size="28" font-weight="900" fill="#92400e">🎯 剪断露出真相：签了自愿离职 = 放弃全部赔偿！</text>
+  </g>
+
+  <!-- Big Down Arrow -->
+  <text x="540" y="758" text-anchor="middle" font-size="64" fill="#c83e2b" font-weight="900">⬇️</text>
+
+  <!-- Step 2: 3 Evidence Cards Drag to Slam -->
+  <g transform="translate(80, 790)" filter="url(#sh3)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="920" height="550" rx="32" fill="#fbf7f0" stroke="#c8b69e" stroke-width="5"/>
+    <text x="44" y="68" font-size="30" font-weight="900" fill="#1e293b">STEP 2 · 拖出对应证据卡，直接糊脸破防！</text>
+
+    <!-- 3 Cards Row -->
+    <g transform="translate(44, 110)">
+      <rect width="260" height="250" rx="22" fill="#fffbeb" stroke="#d97706" stroke-width="5"/>
+      <text x="130" y="94" text-anchor="middle" font-size="72">⚖️</text>
+      <text x="130" y="160" text-anchor="middle" font-size="34" font-weight="900" fill="#1c1917">劳动法锦囊</text>
+      <text x="130" y="206" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">藏在墙角歪画后</text>
+
+      <rect x="286" y="0" width="260" height="250" rx="22" fill="#fffbeb" stroke="#d97706" stroke-width="5"/>
+      <text x="416" y="94" text-anchor="middle" font-size="72">📱</text>
+      <text x="416" y="160" text-anchor="middle" font-size="34" font-weight="900" fill="#1c1917">加班实录</text>
+      <text x="416" y="206" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">凌晨02:14打卡铁证</text>
+
+      <rect x="572" y="0" width="260" height="250" rx="22" fill="#fffbeb" stroke="#d97706" stroke-width="5"/>
+      <text x="702" y="94" text-anchor="middle" font-size="72">📓</text>
+      <text x="702" y="160" text-anchor="middle" font-size="34" font-weight="900" fill="#1c1917">预算底牌</text>
+      <text x="702" y="206" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">趁喝咖啡偷拍到手</text>
+    </g>
+
+    <!-- Result Pill -->
+    <rect x="44" y="400" width="832" height="106" rx="22" fill="#c83e2b"/>
+    <text x="460" y="468" text-anchor="middle" font-size="40" font-weight="900" fill="#fffbeb">💥 啪！啪！双连击直接打到她举白旗！</text>
+  </g>
+</svg>`
+      },
+      {
+        id: 'slide4_contract',
+        label: '图 4 · 互动挑战：合同 3 处找茬',
+        svg: `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5efe4"/>
+      <stop offset="100%" stop-color="#e3d7c5"/>
+    </linearGradient>
+    <filter id="sh4" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e130c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1440" fill="url(#bg4)"/>
+  <rect x="28" y="28" width="1024" height="1384" rx="28" fill="none" stroke="#c3b097" stroke-width="14"/>
+
+  <!-- Header -->
+  <g transform="translate(540, 126)" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="-210" y="-50" width="420" height="54" rx="27" fill="#1e293b"/>
+    <text x="0" y="-12" font-size="30" font-weight="900" fill="#fef08a">终局反转 · 评论区来找茬！</text>
+    <text x="0" y="90" font-size="64" font-weight="900" fill="#1c1917">以为谈成 N+1 就稳了？</text>
+    <text x="0" y="158" font-size="38" font-weight="800" fill="#b91c1c">这份离职协议藏了 3 个真实大坑！</text>
+  </g>
+
+  <!-- Realistic Paper Contract -->
+  <g transform="translate(80, 345)" filter="url(#sh4)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="920" height="825" rx="28" fill="#fffdf9" stroke="#a88b68" stroke-width="6"/>
+    <text x="460" y="92" text-anchor="middle" font-size="48" font-weight="900" fill="#1c1917">《解除劳动关系协议》</text>
+    <line x1="60" y1="126" x2="860" y2="126" stroke="#d6cbb8" stroke-width="3" stroke-dasharray="12 8"/>
+
+    <text x="64" y="192" font-size="30" font-weight="700" fill="#57534e">甲方：纸片科技有限公司  |  乙方：尊贵的打工人</text>
+
+    <!-- Clause 1 (Already cut as demo!) -->
+    <text x="64" y="276" font-size="34" font-weight="700" fill="#292524">一、经双方协商，</text>
+    <rect x="336" y="232" width="490" height="62" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="4"/>
+    <text x="581" y="276" text-anchor="middle" font-size="32" font-weight="900" fill="#b91c1c">✂️ 已剪除！改【公司协商解除】</text>
+    <text x="64" y="338" font-size="34" font-weight="700" fill="#292524">，劳动关系于本日解除。</text>
+
+    <!-- Clause 2 (Hidden Trap 2 for audience to spot!) -->
+    <text x="64" y="438" font-size="34" font-weight="700" fill="#292524">二、甲方同意支付经济补偿金共计 N + 1，</text>
+    <text x="64" y="498" font-size="34" font-weight="700" fill="#292524">上述款项将由甲方分十二期按月发放至</text>
+    <text x="64" y="558" font-size="34" font-weight="700" fill="#292524">乙方原工资卡。</text>
+
+    <!-- Clause 3 (Hidden Trap 3 for audience to spot!) -->
+    <text x="64" y="654" font-size="34" font-weight="700" fill="#292524">三、另，乙方承诺离职后两年内不得从事</text>
+    <text x="64" y="714" font-size="34" font-weight="700" fill="#292524">相关行业（无经济补偿），否则需退还全</text>
+    <text x="64" y="774" font-size="34" font-weight="700" fill="#292524">部补偿金。</text>
+  </g>
+
+  <!-- Interactive Challenge Footer -->
+  <g transform="translate(80, 1215)" filter="url(#sh4)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="920" height="140" rx="26" fill="#c83e2b"/>
+    <text x="460" y="60" text-anchor="middle" font-size="36" font-weight="900" fill="#fffbeb">👀 剩下 2 个坑你看出来了吗？</text>
+    <text x="460" y="110" text-anchor="middle" font-size="28" font-weight="700" fill="#fde68a">漏剪任何一处签字，直接触发搞笑翻车结局！</text>
+  </g>
+</svg>`
+      },
+      {
+        id: 'slide5_vote',
+        label: '图 5 · 战绩单 + 评论区投票钩子',
+        svg: `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5efe4"/>
+      <stop offset="100%" stop-color="#e3d7c5"/>
+    </linearGradient>
+    <filter id="sh5" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1e130c" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1440" fill="url(#bg5)"/>
+  <rect x="28" y="28" width="1024" height="1384" rx="28" fill="none" stroke="#c3b097" stroke-width="14"/>
+
+  <!-- Header -->
+  <g transform="translate(540, 126)" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect x="-180" y="-50" width="360" height="54" rx="27" fill="#b45309"/>
+    <text x="0" y="-12" font-size="30" font-weight="900" fill="#fffbeb">多结局 · 大厂毕业战绩单</text>
+    <text x="0" y="90" font-size="66" font-weight="900" fill="#1c1917">你的结局是哪张？</text>
+  </g>
+
+  <!-- Two Side-by-Side Ending Certificates -->
+  <g transform="translate(76, 285)" filter="url(#sh5)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Good Ending -->
+    <rect width="445" height="475" rx="28" fill="#fbf7f0" stroke="#d97706" stroke-width="7"/>
+    <text x="222" y="106" text-anchor="middle" font-size="88">🏆</text>
+    <text x="222" y="182" text-anchor="middle" font-size="40" font-weight="900" fill="#1c1917">尊贵的 N+1 战神</text>
+    <rect x="72" y="212" width="300" height="58" rx="29" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+    <text x="222" y="252" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">到手：N + 1 全额</text>
+    <text x="222" y="330" text-anchor="middle" font-size="26" font-weight="700" fill="#44403c">冷静如冰，手撕画饼！</text>
+    <text x="222" y="374" text-anchor="middle" font-size="26" font-weight="700" fill="#44403c">HR 见了你连夜</text>
+    <text x="222" y="418" text-anchor="middle" font-size="26" font-weight="700" fill="#44403c">重读《劳动合同法》！</text>
+
+    <!-- Bad Ending -->
+    <g transform="translate(483, 0)">
+      <rect width="445" height="475" rx="28" fill="#fbf7f0" stroke="#94a3b8" stroke-width="6"/>
+      <text x="222" y="106" text-anchor="middle" font-size="88">🤡</text>
+      <text x="222" y="182" text-anchor="middle" font-size="40" font-weight="900" fill="#1c1917">纯爱打工人</text>
+      <rect x="72" y="212" width="300" height="58" rx="29" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+      <text x="222" y="252" text-anchor="middle" font-size="30" font-weight="900" fill="#b91c1c">到手：¥0 元</text>
+      <text x="222" y="330" text-anchor="middle" font-size="26" font-weight="700" fill="#44403c">获评感动公司十大员工</text>
+      <text x="222" y="374" text-anchor="middle" font-size="26" font-weight="700" fill="#44403c">喜提公司毕业大礼包：</text>
+      <text x="222" y="418" text-anchor="middle" font-size="26" font-weight="900" fill="#b91c1c">印 Logo 鼠标垫一块</text>
+    </g>
+  </g>
+
+  <!-- Voting CTA Box -->
+  <g transform="translate(76, 815)" filter="url(#sh5)" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <rect width="928" height="540" rx="34" fill="#1e293b"/>
+    <text x="464" y="88" text-anchor="middle" font-size="44" font-weight="900" fill="#fef08a">🔥 帮我投票决定第 2 关 Boss！</text>
+
+    <rect x="54" y="132" width="820" height="122" rx="22" fill="#334155" stroke="#64748b" stroke-width="3"/>
+    <text x="92" y="188" font-size="36" font-weight="900" fill="#ffffff">A. 画饼直属领导（突击打 C + PIP 逼退）</text>
+    <text x="92" y="232" font-size="24" font-weight="700" fill="#cbd5e1">平时夸你靠谱，裁员前突然发难，手撕恶意考核！</text>
+
+    <rect x="54" y="280" width="820" height="122" rx="22" fill="#334155" stroke="#64748b" stroke-width="3"/>
+    <text x="92" y="336" font-size="36" font-weight="900" fill="#ffffff">B. 铁公鸡部门总监（调岗偏远仓库 + 降薪）</text>
+    <text x="92" y="380" font-size="24" font-weight="700" fill="#cbd5e1">明目张胆变相辞退，收集铁证直接冲刺 2N！</text>
+
+    <text x="464" y="486" text-anchor="middle" font-size="34" font-weight="900" fill="#fca5a5">👇 评论区扣【A / B】，想试玩的扣【1】！</text>
+  </g>
+</svg>`
+      }
+    ];
+
+    const grid = document.getElementById('slides-grid');
+
+    SLIDES.forEach((slide, idx) => {
+      const card = document.createElement('div');
+      card.className = 'slide-card rounded-2xl bg-[var(--card)] border border-[var(--border)] overflow-hidden flex flex-col';
+      card.innerHTML = `
+        <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-[var(--border)]">
+          <span class="text-xs font-black text-[var(--foreground)]">${slide.label}</span>
+          <button onclick="downloadSlide(${idx})" class="px-2.5 py-1 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-white text-[11px] font-bold transition">
+            📥 下载 PNG
+          </button>
+        </div>
+        <div class="p-3 bg-black/20 flex items-center justify-center">
+          <div class="w-full aspect-[3/4] rounded-xl overflow-hidden shadow-lg bg-[#f3ece1]">
+            ${slide.svg.replace('width="1080" height="1440"', 'class="w-full h-full block"')}
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    function svgToPngDownload(svgString, filename) {
+      return new Promise((resolve) => {
+        const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1080;
+          canvas.height = 1440;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 1080, 1440);
+          URL.revokeObjectURL(url);
+          const link = document.createElement('a');
+          link.download = filename + '.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          resolve();
+        };
+        img.src = url;
+      });
+    }
+
+    function downloadSlide(idx) {
+      const s = SLIDES[idx];
+      svgToPngDownload(s.svg, s.id);
+    }
+
+    async function downloadAllSlides() {
+      for (let i = 0; i < SLIDES.length; i++) {
+        await svgToPngDownload(SLIDES[i].svg, SLIDES[i].id);
+        await new Promise(r => setTimeout(r, 320));
+      }
+    }
+  </script>
+</body>
+</html>
